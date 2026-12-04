@@ -152,7 +152,7 @@ body:not(.in) .top{display:none}
 .lgCard h1{font-size:clamp(34px,4vw,46px);margin:22px 0 4px;line-height:1.1}
 .lgCard .hint{color:var(--mute);margin:0 0 22px;font-size:17px}
 .jtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1.5px solid var(--soft);margin-bottom:22px}
-.jt{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;margin-bottom:-1.5px;padding:10px 4px;font-size:17px;line-height:1.3;color:var(--mute);display:grid}
+.jt{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;margin-bottom:-1.5px;padding:10px 4px;font-size:15px;line-height:1.35;color:var(--mute);display:grid}
 .jt small{font-size:12px;font-weight:400}
 .jt.on{color:var(--ink);border-bottom-color:var(--in)}
 .lgCard label{display:block;font-weight:700;margin-bottom:8px}
@@ -318,7 +318,32 @@ th{background:var(--soft);font-weight:800}
 .pg .sb2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.pg .sb2 div{border:1px solid #e3d8b6;border-radius:10px;padding:5px 8px;background:#faf6ea}.pg .sb2 span{display:block;font-size:11px;color:#6b6478}.pg .sb2 .big{color:#b3263a;font-size:20px}
 .pg .mw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg td.qc{white-space:nowrap;font-size:13px}.pg .card1 .sg{margin-top:12px}.pg .mj{border:1px solid #e3d8b6;border-radius:10px;padding:5px 10px}.pg .mj h5{margin:0;color:#b3263a;font-size:15px}.pg .mj div{font-size:13px}.pg .mj span{display:inline-block;background:#faf6ea;border-radius:6px;padding:0 5px;margin:1px 2px}.pg .nt{color:#3b2a6b}
 .pg .lg{text-align:center;font-size:12px;color:#6b6478;margin:6px 0 0}
-.pg .cert{position:absolute;inset:22px;border:10px solid #3b2a6b;outline:3px solid #c9a24f;outline-offset:-20px;background:radial-gradient(circle at 50% 40%,#fffdf6,#f7efd8);display:grid;place-items:center;text-align:center}
+.pg .cert2{position:absolute;inset:0;font-family:Amiri,serif;color:#1f1846;text-align:center}
+.cert2 .cfr{position:absolute;inset:0;width:100%;height:100%}
+.cert2 .cbody{position:absolute;inset:78px 120px 74px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.cert2 .cbis{font-family:"Amiri Quran",Amiri,serif;font-weight:400;font-size:22px;color:#7d6420;line-height:1.6}
+.cert2 .cbrand{display:flex;align-items:center;gap:10px;font-size:19px;color:#3b2a6b}.cert2 .cbrand svg{width:40px;height:40px}
+.cert2 .ctl{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700;font-size:66px;line-height:1.1;color:#1f1846}
+.cert2.win .ctl{color:#8e1c33}
+.cert2 .cdiv{display:flex;align-items:center;gap:10px;width:380px}.cert2 .cdiv i{flex:1;height:1.5px;background:#c9a24f}
+.cert2 .ctx{font-size:20px;color:#3d3657}
+.cert2 .cnm{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700;font-size:52px;line-height:1.15;color:#1f1846}
+.cert2 .cfl{margin-top:-6px}
+.cert2 .cwhy{font-size:21px;line-height:1.6}.cert2 .cwhy b{color:#8e1c33}
+.cert2 .cvs{font-family:"Amiri Quran",Amiri,serif;font-weight:400;font-size:24px;color:#7d6420;line-height:1.8}
+.cert2 .csg{display:grid;grid-template-columns:repeat(3,250px);gap:28px}.cert2 .csg b{white-space:nowrap;font-size:15px}.cert2 .csg div{display:grid;gap:2px;font-size:16px}.cert2 .csg .sl{height:34px;border-bottom:1.5px dotted #3b2a6b}.cert2 .csg span{font-size:13px;color:#6b6478;font-weight:400}
+.cert2 .cft{display:flex;gap:40px;font-size:13px;color:#6b6478}
+.cert2 .cmed{position:absolute;left:96px;top:92px;width:150px;height:197px}.cert2 .cmed svg{position:absolute;inset:0}
+.cert2 .cml{position:absolute;left:0;right:0;top:46px;height:68px;display:grid;place-content:center;line-height:1.15;color:#3a2a08}.cert2 .cml small{font-size:14px}.cert2 .cml b{font-family:"Aref Ruqaa",Amiri,serif;font-size:27px}
+.audnote{font-size:15px;line-height:1.8;border-inline-start:5px solid #c9a24f}
+.audk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}.audk div{background:var(--paper);border:1.5px solid var(--soft);border-radius:16px;padding:14px;text-align:center}.audk b{display:block;font-size:34px;line-height:1.1}.audk span{font-size:14px;color:var(--mute)}
+.audk .ok,.apill.ok{color:var(--ok)}.audk .mid,.apill.mid{color:#c27a00}.audk .bad,.apill.bad{color:var(--cr)}
+.audc summary{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;cursor:pointer;list-style:none}.audc summary::-webkit-details-marker{display:none}
+.audc .aname{display:grid;flex:1;min-width:180px}.apill{font-weight:800;border:1.5px solid currentColor;border-radius:20px;padding:2px 12px}
+.aq{margin:16px 0 6px;font-size:16px}.aflag{margin-inline-start:8px;font-size:12px;background:#c27a00;color:#fff;border-radius:10px;padding:1px 8px}
+.audt td.aw{font-family:"Amiri Quran",Amiri,serif;font-size:22px;font-weight:400}.audt tr.ag{background:light-dark(#eef8f1,#173a29)}.audt tr.dg{background:light-dark(#fff4e0,#3a2e14)}.audt tr.sum{font-weight:800}
+.ainfo{margin-top:12px;font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 12px}
+.cert{position:absolute;inset:22px;border:10px solid #3b2a6b;outline:3px solid #c9a24f;outline-offset:-20px;background:radial-gradient(circle at 50% 40%,#fffdf6,#f7efd8);display:grid;place-items:center;text-align:center}
 .pg .cert.gold{border-color:#8e1c33}
 .pg .cert::before,.pg .cert::after{content:"";position:absolute;width:120px;height:120px;border:3px solid #c9a24f;border-radius:50%;top:-60px;right:-60px}
 .pg .cert::after{top:auto;right:auto;bottom:-60px;left:-60px}
@@ -364,9 +389,9 @@ th{background:var(--soft);font-weight:800}
 {
 /* ---------- data ---------- */
 const JUDGES=[
- {id:'yahya',ar:'الدكتور يحيى',en:'Dr. Yahya',head:true,pin:'2026'},
- {id:'abdiaziz',ar:'الأستاذ عبد العزيز',en:'Ust. Abdiaziz',pin:'2026'},
- {id:'mohamed',ar:'الأستاذ محمد',en:'Ust. Mohamed',pin:'2026'}];
+ {id:'yahya',ar:'الدكتور المقرئ يحيى محمد آدم',en:'Dr. Al-Muqri Yahya Mohamed Adam',head:true,pin:'2026'},
+ {id:'abdiaziz',ar:'الأستاذ عبد العزيز إنشار أحمد',en:'Ust. Abdiaziz Inshar Ahmed',pin:'2026'},
+ {id:'mohamed',ar:'الأستاذ محمد عبد القادر سجاد',en:'Ust. Mohamed Abdulkadir Sajjad',pin:'2026'}];
 const CENTERS={N:{ar:'مركز ذا النورين لتحفيظ القرآن الكريم',en:'Dhan-Nurayn Quran Memorisation Centre'},U:{ar:'مركز نور الأمة لتحفيظ القرآن الكريم',en:'Nur al-Umma Quran Memorisation Centre'}};
 const CATS={
  c1:{ar:'جزء عم',en:'1 Juz (Amma)',g:[30],nq:2,from:{ar:'من سورة النبأ إلى سورة الناس',en:'An-Naba to An-Nas'}},
@@ -393,8 +418,8 @@ const LINE=40;
 
 /* ---------- i18n ---------- */
 const TX={
- ar:{reports:'التقارير والشهادات',dash:'لوحة المعلومات',roster:'قائمة المتسابقين',app:'حَكَم',title:'مسابقة القرآن الكريم بين المراكز',login:'دخول لجنة التحكيم',enter:'دخول',pinBad:'الرمز غير صحيح',pick:'اختر اسمك أولاً',head:'رئيس لجنة التحكيم',judge:'عضو لجنة التحكيم',out:'خروج',stage:'المنصة',order:'ترتيب الاستدعاء',results:'النتائج والترتيب',settings:'الإعدادات',shared:'متزامن بين المحكّمين',local:'هذا الجهاز فقط',conn:'جارٍ الاتصال…',sheet:'ورقة التحكيم',name:'الاسم',markaz:'المركز',cat:'الفئة',range:'المقرر',turn:'الترتيب',q:'السؤال',qs:'الأسئلة',hifz:'الحفظ',taj:'أحكام التجويد',ada:'الأداء',notes:'الملاحظات',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'الخصم',total:'المجموع',tajAdj:'خصم تجويد إضافي',submit:'اعتماد الدرجة وإرسالها',edit:'تعديل الدرجة',sent:'تم الإرسال',waitJ:'في انتظار المحكّمين',undo:'تراجع',clear:'مسح الكلمة',close:'إغلاق',lines:'أسطر',tapHint:'اضغط على الكلمة في المصحف لتسجيل الخطأ؛ يُخصم تلقائيًا.',loadTxt:'جارٍ تحميل نص المصحف…',loadErr:'تعذّر تحميل نص المصحف. تحقّق من الاتصال.',retry:'إعادة المحاولة',stop:'حدّ السؤال',waitStart:'في انتظار رئيس لجنة التحكيم لبدء المسابقة',draw:'إجراء القرعة وبدء المسابقة',modeCat:'حسب الفئات (من جزء عم صعودًا) مع ترتيب عشوائي داخل كل فئة',modeAll:'ترتيب عشوائي كامل لجميع المتسابقين',next:'استدعاء المتسابق التالي',nowCalling:'يُستدعى الآن إلى المنصة',calling:'يُستدعى المتسابق التالي خلال',done:'انتهت المسابقة — راجع النتائج',status:{w:'في الانتظار',s:'على المنصة',d:'انتهى'},avg:'المتوسط',rank:'الرتبة',copy:'نسخ التقرير',copied:'تم النسخ',reset:'إعادة تعيين المسابقة',resetQ:'سيُحذف الترتيب والأسئلة وجميع الدرجات. هل أنت متأكد؟',yes:'نعم، إعادة تعيين',no:'إلغاء',dedT:'قيمة الخصم لكل خطأ',linesT:'طول السؤال (أسطر) لكل فئة',save:'حفظ',saved:'تم الحفظ',centerAvg:'متوسط المراكز',none:'لا توجد نتائج بعد',up:'التالي',of:'من',sample:'',judges:'المحكّمون',perQ:'درجة الحفظ لكل سؤال',report:'تقرير المتسابق',approx:'≈ طول السؤال تقديري بحسب أسطر مصحف المدينة',onlyHead:'التحكم بالاستدعاء لرئيس اللجنة',demoStart:'بدء تجربة (عرض توضيحي)',demoOn:'وضع تجريبي — الدرجات هنا للتجربة فقط',demoDel:'حذف التجربة والبدء من جديد',hi:'أهلًا وسهلًا',hiMsg:'بارك الله فيكم وفي جهودكم في خدمة كتاب الله، ونسأل الله لكم التوفيق والسداد في التحكيم.',thx:'جزاكم الله خيرًا',thxMsg:'تم إرسال ورقة تحكيم {s} إلى رئيس لجنة التحكيم {h}. شكر الله لكم أمانتكم ودقتكم.',thxHead:'تم اعتماد ورقة تحكيم {s}. شكر الله لكم أمانتكم ودقتكم.',rev:'مراجعة ورقة التحكيم قبل الإرسال',revNote:'راجع الدرجات جيدًا؛ بعد التأكيد تُرسل الورقة إلى رئيس لجنة التحكيم.',cfm:'تأكيد وإرسال',back:'رجوع للتعديل',qc:'تعليق السؤال',restartAll:'إعادة تشغيل المسابقة (حذف الكل)',totalStu:'إجمالي المتسابقين',completed:'أكملوا',callNow:'استدعاء إلى المنصة الآن',retest:'إعادة الاختبار (حذف الدرجات)',retestQ:'ستُحذف درجات هذا المتسابق من جميع المحكّمين ويُستدعى من جديد بأسئلة جديدة. متابعة؟',short:{N:'ذا النورين',U:'نور الأمة'}},
- en:{reports:'Reports & certificates',dash:'Dashboard',roster:'Contestants list',app:'Hakam',title:'Inter-Centre Quran Competition',login:'Judges sign in',enter:'Enter',pinBad:'Wrong PIN',pick:'Choose your name first',head:'Head judge',judge:'Judge',out:'Sign out',stage:'Stage',order:'Call order',results:'Results & ranking',settings:'Settings',shared:'Synced between judges',local:'This device only',conn:'Connecting…',sheet:'Judging sheet',name:'Name',markaz:'Centre',cat:'Category',range:'Portion',turn:'Turn',q:'Q',qs:'Questions',hifz:'Memorisation',taj:'Tajweed',ada:'Performance',notes:'Notes',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'Deduction',total:'Total',tajAdj:'Extra tajweed deduction',submit:'Confirm & send score',edit:'Edit score',sent:'Sent',waitJ:'Waiting for judges',undo:'Undo',clear:'Clear word',close:'Close',lines:'lines',tapHint:'Tap a word in the Mushaf to record a mistake; marks deduct automatically.',loadTxt:'Loading Mushaf text…',loadErr:'Could not load the Mushaf text. Check the connection.',retry:'Retry',stop:'End of question',waitStart:'Waiting for the head judge to start',draw:'Draw the order & start',modeCat:'By category (Juz Amma upward), random within each',modeAll:'Fully random order for everyone',next:'Call next contestant',nowCalling:'Now called to the stage',calling:'Calling the next contestant in',done:'Competition finished — see results',status:{w:'Waiting',s:'On stage',d:'Done'},avg:'Average',rank:'Rank',copy:'Copy report',copied:'Copied',reset:'Reset competition',resetQ:'The order, questions and all scores will be deleted. Are you sure?',yes:'Yes, reset',no:'Cancel',dedT:'Deduction per mistake',linesT:'Question length (lines) per category',save:'Save',saved:'Saved',centerAvg:'Centre averages',none:'No results yet',up:'Next up',of:'of',judges:'Judges',perQ:'Memorisation marks per question',report:'Contestant report',approx:'≈ length estimated from Madinah Mushaf lines',onlyHead:'Calling is controlled by the head judge',demoStart:'Start a demo (practice)',demoOn:'Demo mode — scores here are for practice only',demoDel:'Delete demo & start fresh',hi:'Welcome',hiMsg:'May Allah bless your efforts in serving His Book and grant you accuracy in judging.',thx:'Jazakum Allahu khayran',thxMsg:'The judging sheet for {s} has been sent to the head judge, {h}. Thank you for your care and trustworthiness.',thxHead:'The judging sheet for {s} is confirmed. Thank you for your care and trustworthiness.',rev:'Review the judging sheet before sending',revNote:'Check the scores carefully; once confirmed, the sheet goes to the head judge.',cfm:'Confirm & send',back:'Back to edit',qc:'Question comment',restartAll:'Restart competition (delete all)',totalStu:'Total contestants',completed:'completed',callNow:'Call to the stage now',retest:'Restart test (delete scores)',retestQ:'This contestant’s scores from all judges will be deleted and they will be called again with new questions. Continue?',short:{N:'Dhan-Nurayn',U:'Nur al-Umma'}}};
+ ar:{reports:'التقارير والشهادات',audit:'تدقيق التحكيم',dash:'لوحة المعلومات',roster:'قائمة المتسابقين',app:'حَكَم',title:'مسابقة القرآن الكريم بين المراكز',login:'دخول لجنة التحكيم',enter:'دخول',pinBad:'الرمز غير صحيح',pick:'اختر اسمك أولاً',head:'رئيس لجنة التحكيم',judge:'عضو لجنة التحكيم',out:'خروج',stage:'المنصة',order:'ترتيب الاستدعاء',results:'النتائج والترتيب',settings:'الإعدادات',shared:'متزامن بين المحكّمين',local:'هذا الجهاز فقط',conn:'جارٍ الاتصال…',sheet:'ورقة التحكيم',name:'الاسم',markaz:'المركز',cat:'الفئة',range:'المقرر',turn:'الترتيب',q:'السؤال',qs:'الأسئلة',hifz:'الحفظ',taj:'أحكام التجويد',ada:'الأداء',notes:'الملاحظات',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'الخصم',total:'المجموع',tajAdj:'خصم تجويد إضافي',submit:'اعتماد الدرجة وإرسالها',edit:'تعديل الدرجة',sent:'تم الإرسال',waitJ:'في انتظار المحكّمين',undo:'تراجع',clear:'مسح الكلمة',close:'إغلاق',lines:'أسطر',tapHint:'اضغط على الكلمة في المصحف لتسجيل الخطأ؛ يُخصم تلقائيًا.',loadTxt:'جارٍ تحميل نص المصحف…',loadErr:'تعذّر تحميل نص المصحف. تحقّق من الاتصال.',retry:'إعادة المحاولة',stop:'حدّ السؤال',waitStart:'في انتظار رئيس لجنة التحكيم لبدء المسابقة',draw:'إجراء القرعة وبدء المسابقة',modeCat:'حسب الفئات (من جزء عم صعودًا) مع ترتيب عشوائي داخل كل فئة',modeAll:'ترتيب عشوائي كامل لجميع المتسابقين',next:'استدعاء المتسابق التالي',nowCalling:'يُستدعى الآن إلى المنصة',calling:'يُستدعى المتسابق التالي خلال',done:'انتهت المسابقة — راجع النتائج',status:{w:'في الانتظار',s:'على المنصة',d:'انتهى'},avg:'المتوسط',rank:'الرتبة',copy:'نسخ التقرير',copied:'تم النسخ',reset:'إعادة تعيين المسابقة',resetQ:'سيُحذف الترتيب والأسئلة وجميع الدرجات. هل أنت متأكد؟',yes:'نعم، إعادة تعيين',no:'إلغاء',dedT:'قيمة الخصم لكل خطأ',linesT:'طول السؤال (أسطر) لكل فئة',save:'حفظ',saved:'تم الحفظ',centerAvg:'متوسط المراكز',none:'لا توجد نتائج بعد',up:'التالي',of:'من',sample:'',judges:'المحكّمون',perQ:'درجة الحفظ لكل سؤال',report:'تقرير المتسابق',approx:'≈ طول السؤال تقديري بحسب أسطر مصحف المدينة',onlyHead:'التحكم بالاستدعاء لرئيس اللجنة',demoStart:'بدء تجربة (عرض توضيحي)',demoOn:'وضع تجريبي — الدرجات هنا للتجربة فقط',demoDel:'حذف التجربة والبدء من جديد',hi:'أهلًا وسهلًا',hiMsg:'بارك الله فيكم وفي جهودكم في خدمة كتاب الله، ونسأل الله لكم التوفيق والسداد في التحكيم.',thx:'جزاكم الله خيرًا',thxMsg:'تم إرسال ورقة تحكيم {s} إلى رئيس لجنة التحكيم {h}. شكر الله لكم أمانتكم ودقتكم.',thxHead:'تم اعتماد ورقة تحكيم {s}. شكر الله لكم أمانتكم ودقتكم.',rev:'مراجعة ورقة التحكيم قبل الإرسال',revNote:'راجع الدرجات جيدًا؛ بعد التأكيد تُرسل الورقة إلى رئيس لجنة التحكيم.',cfm:'تأكيد وإرسال',back:'رجوع للتعديل',qc:'تعليق السؤال',restartAll:'إعادة تشغيل المسابقة (حذف الكل)',totalStu:'إجمالي المتسابقين',completed:'أكملوا',callNow:'استدعاء إلى المنصة الآن',retest:'إعادة الاختبار (حذف الدرجات)',retestQ:'ستُحذف درجات هذا المتسابق من جميع المحكّمين ويُستدعى من جديد بأسئلة جديدة. متابعة؟',short:{N:'ذا النورين',U:'نور الأمة'}},
+ en:{reports:'Reports & certificates',audit:'Marking audit',dash:'Dashboard',roster:'Contestants list',app:'Hakam',title:'Inter-Centre Quran Competition',login:'Judges sign in',enter:'Enter',pinBad:'Wrong PIN',pick:'Choose your name first',head:'Head judge',judge:'Judge',out:'Sign out',stage:'Stage',order:'Call order',results:'Results & ranking',settings:'Settings',shared:'Synced between judges',local:'This device only',conn:'Connecting…',sheet:'Judging sheet',name:'Name',markaz:'Centre',cat:'Category',range:'Portion',turn:'Turn',q:'Q',qs:'Questions',hifz:'Memorisation',taj:'Tajweed',ada:'Performance',notes:'Notes',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'Deduction',total:'Total',tajAdj:'Extra tajweed deduction',submit:'Confirm & send score',edit:'Edit score',sent:'Sent',waitJ:'Waiting for judges',undo:'Undo',clear:'Clear word',close:'Close',lines:'lines',tapHint:'Tap a word in the Mushaf to record a mistake; marks deduct automatically.',loadTxt:'Loading Mushaf text…',loadErr:'Could not load the Mushaf text. Check the connection.',retry:'Retry',stop:'End of question',waitStart:'Waiting for the head judge to start',draw:'Draw the order & start',modeCat:'By category (Juz Amma upward), random within each',modeAll:'Fully random order for everyone',next:'Call next contestant',nowCalling:'Now called to the stage',calling:'Calling the next contestant in',done:'Competition finished — see results',status:{w:'Waiting',s:'On stage',d:'Done'},avg:'Average',rank:'Rank',copy:'Copy report',copied:'Copied',reset:'Reset competition',resetQ:'The order, questions and all scores will be deleted. Are you sure?',yes:'Yes, reset',no:'Cancel',dedT:'Deduction per mistake',linesT:'Question length (lines) per category',save:'Save',saved:'Saved',centerAvg:'Centre averages',none:'No results yet',up:'Next up',of:'of',judges:'Judges',perQ:'Memorisation marks per question',report:'Contestant report',approx:'≈ length estimated from Madinah Mushaf lines',onlyHead:'Calling is controlled by the head judge',demoStart:'Start a demo (practice)',demoOn:'Demo mode — scores here are for practice only',demoDel:'Delete demo & start fresh',hi:'Welcome',hiMsg:'May Allah bless your efforts in serving His Book and grant you accuracy in judging.',thx:'Jazakum Allahu khayran',thxMsg:'The judging sheet for {s} has been sent to the head judge, {h}. Thank you for your care and trustworthiness.',thxHead:'The judging sheet for {s} is confirmed. Thank you for your care and trustworthiness.',rev:'Review the judging sheet before sending',revNote:'Check the scores carefully; once confirmed, the sheet goes to the head judge.',cfm:'Confirm & send',back:'Back to edit',qc:'Question comment',restartAll:'Restart competition (delete all)',totalStu:'Total contestants',completed:'completed',callNow:'Call to the stage now',retest:'Restart test (delete scores)',retestQ:'This contestant’s scores from all judges will be deleted and they will be called again with new questions. Continue?',short:{N:'Dhan-Nurayn',U:'Nur al-Umma'}}};
 let lang='ar';try{lang=localStorage.getItem('hk_lang')||'ar'}catch(e){}
 const t=k=>TX[lang][k]??k;
 const L=o=>o[lang]||o.ar;
@@ -475,7 +500,7 @@ function renderChrome(){document.documentElement.lang=lang;document.documentElem
  $('lgTitle').textContent=lang==='ar'?'نظام تحكيم المسابقات القرآنية':'QURAN COMPETITION JUDGING SYSTEM';$('lgSub').textContent=lang==='ar'?'بوابة لجنة التحكيم':'Judges portal';$('lgH').textContent=lang==='ar'?'تسجيل الدخول':'Sign in';$('lgHint').textContent=lang==='ar'?'اختر اسمك، ثم أدخل كلمة المرور.':'Choose your name, then enter the password.';$('lgPw').textContent=lang==='ar'?'كلمة المرور':'Password';$('langBtn2').textContent=lang==='ar'?'English':'العربية';$('lgBr').textContent=t('title');$('pinGo').textContent=t('enter');document.documentElement.style.setProperty('--dir',lang==='ar'?'rtl':'ltr');renderSync();
  $('who').innerHTML=me?`<b>${esc(L(me))}</b> · ${esc(me.head?t('head'):t('judge'))}`:'';$('outBtn').textContent=t('out');$('outBtn').classList.toggle('hide',!me);
  $('loginV').classList.toggle('hide',!!me);$('appV').classList.toggle('hide',!me);$('tabs').classList.add('hide');document.body.classList.toggle('in',!!me);$('side').classList.toggle('hide',!me);$('menuBtn').classList.toggle('hide',!me);if(me)renderSide();renderWel();
- const tabs=['dash','stage','roster','order','results','reports'].concat(me?['settings']:[]);$('tabs').innerHTML=tabs.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('');
+ const tabs=['dash','stage','roster','order','results','audit','reports'].concat(me?['settings']:[]);$('tabs').innerHTML=tabs.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('');
  $('jcards').innerHTML=JUDGES.map(j=>`<button class="jt ${pickJ===j.id?'on':''}" data-j="${j.id}" role="tab" aria-selected="${pickJ===j.id}">${esc(L(j))}<small>${esc(j.head?t('head'):t('judge'))}</small></button>`).join('')}
 let pickJ=JUDGES[0].id;
 function afterData(){renderSync();if(me){renderSide();renderWel()}
@@ -485,7 +510,7 @@ function afterData(){renderSync();if(me){renderSide();renderWel()}
 function showCall(sid){const u=STUM[sid];$('call').innerHTML=`<div class="in"><div class="k">${esc(t('nowCalling'))}</div><div class="n">${esc(u.n)}</div><div class="m">${esc(L(CENTERS[u.m]))} · ${esc(L(CATS[u.c]))}</div></div>`;$('call').classList.remove('hide');qTab=0;setTimeout(()=>$('call').classList.add('hide'),2600)}
 function countdown(sid,cid){let n=3;const tick=()=>{const s=st();if(!s||s.order[s.cur]!==sid||s.phase!=='live'){return}const el=$('cd');if(el)el.textContent=`${t('calling')} ${lang==='ar'?arN(n):n}…`;if(n--<=0){tryAdvance(sid,cid);return}setTimeout(tick,1000)};tick()}
 
-function renderMain(){const v=$('appV');if(view==='stage')return renderStage(v);stageKey='';if(view==='order')return renderOrder(v);if(view==='roster')return renderRoster(v);if(view==='dash')return renderDash(v);if(view==='reports')return renderReports(v);if(view==='results')return renderResults(v);if(view==='settings')return renderSettings(v)}
+function renderMain(){const v=$('appV');if(view!=='audit')delete v.dataset.aud;if(view==='stage')return renderStage(v);stageKey='';if(view==='order')return renderOrder(v);if(view==='roster')return renderRoster(v);if(view==='audit')return renderAudit(v);if(view==='dash')return renderDash(v);if(view==='reports')return renderReports(v);if(view==='results')return renderResults(v);if(view==='settings')return renderSettings(v)}
 
 function myMark(sid){const id=mid(me.id,sid);return S.marks[id]||lsGet('hk_draft_'+id,null)||{id,j:me.id,sid,q:[],ada:5,tajAdj:0,notes:'',submitted:false}}
 
@@ -497,7 +522,7 @@ function greetHTML(){if(!me)return '';setTimeout(tickClock,0);const nm=me.ar,ttl
  <div class="gtxt" dir="rtl" lang="ar"><div class="gsal">السَّلامُ عليكم ورحمةُ اللهِ وبركاتُه</div><div class="gbig">حيّاكم الله</div><div class="gname"><small>${esc(ttl)}</small>${esc(nm)}</div><div class="gorn"><i></i><svg viewBox="0 0 40 40" width="18" height="18"><path d="M20 2l4.6 6.9 8.1-1.6-1.6 8.1L38 20l-6.9 4.6 1.6 8.1-8.1-1.6L20 38l-4.6-6.9-8.1 1.6 1.6-8.1L2 20l6.9-4.6-1.6-8.1 8.1 1.6z" fill="#c9a24f"/></svg><i></i></div><div class="gdua">جعل الله تحكيمكم أمانةً مقبولة، وبارك في جهودكم في خدمة كتابه الكريم</div></div>
  <div class="gclock"><div class="gday" id="gDay"></div><div class="gtime" id="gTime"></div><div class="ghij" id="gHij"></div><div class="ggreg" id="gGreg"></div></div></div>`}
 function tickClock(){const d=new Date(),T=$('gTime');if(!T)return;
- try{T.textContent=new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(d);
+ try{T.textContent=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(d);T.dir='ltr';
  $('gDay').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long'}).format(d);
  $('gHij').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(d);
  $('gGreg').textContent=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){T.textContent=d.toLocaleTimeString()}}
@@ -672,7 +697,7 @@ function rosterList(){const s=st(),N=n=>lang==='ar'?arN(n):n;let h='';
    return `<button class="sb ${stt==='d'?'done':stt==='s'?'now':''}" data-sid="${x.id}"><span class="fl f${x.m}">${FLAG}${esc(t('short')[x.m])}</span><span class="nm"><span>${esc(x.n)}</span><span class="st">${esc(lab)}</span></span></button>`}).join('')).join('')+`</div>`}
  return h}
 function renderRoster(v){v.innerHTML=demoBar()+`<div class="ban sm">${t('roster')}</div><div class="row"><button data-pdf="names">PDF ⤓</button><span id="pdfMsg" class="note"></span></div><div class="card roster">${rosterList()}</div>`}
-function renderSide(){const s=st(),N=n=>lang==='ar'?arN(n):n,nav=['dash','stage','roster','order','results','reports','settings'];
+function renderSide(){const s=st(),N=n=>lang==='ar'?arN(n):n,nav=['dash','stage','roster','order','results','audit','reports','settings'];
  const done=STU.filter(x=>statusOf(x.id)==='d').length;
  let h=`<div class="nav">${nav.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('')}</div>`+demoBar()+
  `<div class="tally"><div class="cs"><span>${t('totalStu')}</span><span>${N(done)} ${t('completed')}</span></div><div class="big">${N(STU.length)}</div><div class="bar"><i style="width:${done/STU.length*100}%"></i></div><div class="cs">${['N','U'].map(m=>`<span>${esc(t('short')[m])}: ${N(STU.filter(x=>x.m===m).length)}</span>`).join('')}</div></div>`;
@@ -750,10 +775,28 @@ async function cardPage(sid){const u=STUM[sid],s=st(),qs=s?.q?.[sid]||[],a=avgOf
   return `<div class="mj"><h5>${esc(j.ar)}</h5>${qq}${m.notes?`<div class="nt">ملاحظات: ${esc(m.notes)}</div>`:''}</div>`}).join('')}</div>`;
  h+=`<p class="lg">△ رجوع · ○ فتح · □ لحن جلي · ✕ تجويد</p>`+sigs()+pFoot();return page(h)}
 
+function starPts(n,r1,r2,cx,cy){let p=[];for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=Math.PI*i/n-Math.PI/2;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function certMedal(rank){const P={1:['#fbe7a1','#d4a637','#8a6414','الأول'],2:['#f4f6f9','#bcc2cb','#6f7680','الثاني'],3:['#f6d2b0','#c9824a','#7a4420','الثالث']}[rank]||['#f3e6bd','#c9a24f','#7d6420','مشاركة'];
+ return `<div class="cmed"><svg viewBox="0 0 160 210" width="150" height="197" aria-hidden="true"><path d="M52 112 L30 200 L55 186 L70 206 L80 126Z" fill="#8e1c33"/><path d="M108 112 L130 200 L105 186 L90 206 L80 126Z" fill="#6a1327"/><polygon points="${starPts(16,66,56,80,80)}" fill="${P[1]}"/><circle cx="80" cy="80" r="50" fill="${P[0]}" stroke="${P[2]}" stroke-width="2"/><circle cx="80" cy="80" r="42" fill="none" stroke="${P[2]}" stroke-width="1.2" stroke-dasharray="3 3"/></svg><div class="cml"><small>${rank&&rank<=3?'المركز':'شهادة'}</small><b>${P[3]}</b></div></div>`}
+function certFrame(){const st8=(x,y,r)=>`<polygon points="${starPts(8,r,r*.62,x,y)}" fill="#c9a24f" stroke="#8a6414" stroke-width="1"/><polygon points="${starPts(8,r*.55,r*.34,x,y)}" fill="#1f1846"/>`;
+ return `<svg class="cfr" viewBox="0 0 1123 794" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="cpat" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#1f1846"/><polygon points="${starPts(8,12,7.5,17,17)}" fill="none" stroke="#c9a24f" stroke-width="1.1" opacity=".75"/><circle cx="17" cy="17" r="2.4" fill="#c9a24f" opacity=".8"/></pattern></defs>
+ <rect x="0" y="0" width="1123" height="794" fill="#16113a"/><rect x="14" y="14" width="1095" height="766" fill="url(#cpat)"/><rect x="14" y="14" width="1095" height="766" fill="none" stroke="#c9a24f" stroke-width="3"/>
+ <rect x="50" y="50" width="1023" height="694" fill="#fdf8ea" stroke="#c9a24f" stroke-width="4"/><rect x="62" y="62" width="999" height="670" fill="none" stroke="#c9a24f" stroke-width="1.3"/><rect x="67" y="67" width="989" height="660" fill="none" stroke="#8e1c33" stroke-width=".8"/>
+ ${st8(50,50,26)}${st8(1073,50,26)}${st8(50,744,26)}${st8(1073,744,26)}${st8(561.5,50,16)}${st8(561.5,744,16)}</svg>`}
 function certPage(sid){const u=STUM[sid],a=avgOf(sid),rk=rankOf(sid),win=rk&&rk.r<=3;
- const ttl=win?'شهادة تفوّق':'شهادة تقدير ومشاركة';
- const why=win?`تقديرًا لتحقيق <b>المركز ${ORD[rk.r-1]}</b> في فئة <b>${esc(CATS[u.c].ar)}</b> بمعدل <b>${aS(a.total)}</b> من ١٠٠`:a?`تقديرًا للمشاركة المتميّزة في فئة <b>${esc(CATS[u.c].ar)}</b> وإتمام الاختبار بمعدل <b>${aS(a.total)}</b> من ١٠٠`:`تقديرًا للمشاركة في فئة <b>${esc(CATS[u.c].ar)}</b>`;
- return page(`<div class="cert ${win?'gold':''}"><div class="ci">${SEAL}<div class="c1">مسابقة القرآن الكريم بين المراكز</div><div class="ct">${ttl}</div><div class="cx">تتشرّف لجنة تحكيم المسابقة بمنح هذه الشهادة إلى</div><div class="cn">${esc(u.n)}</div><div class="cx">من ${esc(CENTERS[u.m].ar)}</div><div class="cx">${why}</div><div class="ch">«خيرُكم مَن تعلَّم القرآنَ وعلَّمه»</div>${sigs()}<div class="cd">${esc(compDate())}</div></div></div>`,true)}
+ const ttl=win?'شهادة تفوّق':'شهادة تقدير';
+ const why=win?`تقديرًا لتحقيقه <b>المركز ${ORD[rk.r-1]}</b> في فئة <b>${esc(CATS[u.c].ar)}</b> بمعدل <b>${aS(a.total)}</b> من ١٠٠`:a?`تقديرًا لمشاركته المتميّزة في فئة <b>${esc(CATS[u.c].ar)}</b> وإتمامه الاختبار بمعدل <b>${aS(a.total)}</b> من ١٠٠`:`تقديرًا لمشاركته في فئة <b>${esc(CATS[u.c].ar)}</b>`;
+ const no='HKM-'+new Date(st()?.started||Date.now()).getFullYear()+'-'+String(STU.indexOf(u)+1).padStart(3,'0');
+ return page(`<div class="cert2 ${win?'win':''}">${certFrame()}${certMedal(win?rk.r:0)}
+ <div class="cbody"><div class="cbis">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>
+ <div class="cbrand">${SEAL}<span>مسابقة القرآن الكريم بين المراكز</span></div>
+ <div class="ctl">${ttl}</div><div class="cdiv"><i></i><svg viewBox="0 0 40 40" width="20" height="20"><polygon points="${starPts(8,19,11,20,20)}" fill="#c9a24f"/></svg><i></i></div>
+ <div class="ctx">تتشرّف لجنة تحكيم المسابقة بمنح هذه الشهادة إلى</div>
+ <div class="cnm">${esc(u.n)}</div><svg class="cfl" viewBox="0 0 420 18" width="420" height="18" aria-hidden="true"><path d="M2 9 C80 -2 150 20 210 9 S340 -2 418 9" fill="none" stroke="#c9a24f" stroke-width="2"/><circle cx="210" cy="9" r="4" fill="#8e1c33"/></svg>
+ <div class="ctx">من ${esc(CENTERS[u.m].ar)}</div><div class="cwhy">${why}</div>
+ <div class="cvs">﴿وَفِي ذَٰلِكَ فَلۡيَتَنَافَسِ ٱلۡمُتَنَٰفِسُونَ﴾</div>
+ <div class="csg">${JUDGES.map(j=>`<div><div class="sl"></div><b>${esc(j.ar)}</b><span>${j.head?'رئيس لجنة التحكيم':'عضو لجنة التحكيم'}</span></div>`).join('')}</div>
+ <div class="cft"><span>${esc(compDate())}</span><span>رقم الشهادة: ${no}</span></div></div></div>`,true)}
 
 let libP=null;
 function loadJS(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
@@ -776,7 +819,68 @@ function doPDF(kind){const sel=$('pdfSel')?.value||'all',ids=sel==='all'?(st()?.
  if(kind==='results')return makePDF(async()=>resultsPages(),'Musabaqa-Results.pdf');
  if(kind==='general')return makePDF(async()=>generalPages(),'Musabaqa-General-Report.pdf');
  if(kind==='card')return makePDF(async()=>{const o=[];for(const id of ids)o.push(await cardPage(id));return o},'Musabaqa-Report-Cards'+nm+'.pdf');
+ if(kind==='audit')return makePDF(auditPages,'Musabaqa-Marking-Audit.pdf');
  if(kind==='cert')return makePDF(async()=>ids.map(certPage),'Musabaqa-Certificates'+nm+'.pdf')}
+
+const RFL=['r','f','l'],AUD={r:'△ رجوع',f:'○ فتح',l:'□ لحن جلي'};
+function judgeWordMap(m,qi){const o={},w=m?.q?.[qi]||{};for(const k in w){const s=[...new Set([...w[k]].filter(c=>RFL.includes(c)))].sort().join('');if(s)o[k]=s}
+ (m?.gr?.[qi]||[]).forEach(g=>{if(RFL.includes(g.k))g.i.forEach(i=>{o[i]=[...new Set(((o[i]||'')+g.k).split(''))].sort().join('')})});return o}
+function auditOf(sid){const qs=st()?.q?.[sid]||[],js=JUDGES.filter(j=>S.marks[mid(j.id,sid)]?.submitted);if(js.length<2)return null;
+ let U=0,A=0;const per={};js.forEach(j=>per[j.id]={solo:0,miss:0,type:0});
+ const q=qs.map((qq,qi)=>{const maps=Object.fromEntries(js.map(j=>[j.id,judgeWordMap(S.marks[mid(j.id,sid)],qi)]));
+  const idx=[...new Set(js.flatMap(j=>Object.keys(maps[j.id]).map(Number)))].sort((a,b)=>a-b);
+  const rows=idx.map(i=>{const v=js.map(j=>maps[j.id][i]||''),agree=v.every(x=>x===v[0]);const cnt={};v.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+   const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],maj=top[1]>=2?top[0]:null;
+   if(maj!==null)js.forEach((j,k)=>{if(v[k]===maj)return;if(!maj)per[j.id].solo++;else if(!v[k])per[j.id].miss++;else per[j.id].type++});
+   return{i,v,agree}});
+  U+=rows.length;A+=rows.filter(r=>r.agree).length;
+  const cnt=Object.fromEntries(js.map(j=>{const c=judgeScore(S.marks[mid(j.id,sid)],sid).rows[qi]?.c||{};return[j.id,c]}));
+  const unloc=Object.fromEntries(js.map(j=>{const x=S.marks[mid(j.id,sid)]?.qx?.[qi]||{};return[j.id,RFL.map(k=>x[k]?SYM[k]+'×'+aN(x[k]):'').filter(Boolean).join(' ')]}));
+  const cDiff=RFL.some(k=>new Set(js.map(j=>cnt[j.id][k]||0)).size>1);
+  return{k:qq.k,p:qq.p,rows,cnt,unloc,cDiff}});
+ const sc=Object.fromEntries(js.map(j=>[j.id,judgeScore(S.marks[mid(j.id,sid)],sid)]));
+ return{js,q,U,A,dis:U-A,pct:U?A/U*100:100,per,sc}}
+const audCell=v=>v?[...v].map(c=>AUD[c]).join('، '):'—';
+const pctCls=p=>p>=80?'ok':p>=50?'mid':'bad';
+let audTok=0;
+async function renderAudit(v){const s=st(),ids=(s?.order||[]).filter(id=>JUDGES.filter(j=>S.marks[mid(j.id,id)]?.submitted).length>=2),tok=++audTok;
+ const head=demoBar()+`<div class="ban sm">${t('audit')}</div><div class="card audnote"><b>ما الذي يُدقَّق؟</b> يقارن هذا القسم مواضع أخطاء <b>الحفظ</b> (△ رجوع، ○ فتح، □ لحن جلي) التي علّمها كل محكّم، كلمةً كلمة. أمّا <b>التجويد</b> و<b>الأداء</b> فالاختلاف فيهما بين المحكّمين مقبول، ويُعرضان للعلم فقط.</div>`;
+ if(!ids.length){v.innerHTML=head+`<div class="card">${lang==='ar'?'لا توجد أوراق تحكيم معتمدة من محكّمَين على الأقل بعد.':'No contestant has sheets from at least two judges yet.'}</div>`;return}
+ if(v.dataset.aud!=='1')v.innerHTML=head+`<div class="card loading">${esc(t('loadTxt'))}</div>`;
+ const keys=[...new Set(ids.flatMap(id=>(s.q[id]||[]).map(q=>q.k)))];let P={};try{const arr=await Promise.all(keys.map(k=>passage(k)));keys.forEach((k,i)=>P[k]=arr[i])}catch(e){}
+ if(tok!==audTok||view!=='audit')return;
+ const all=ids.map(id=>({id,a:auditOf(id)})).filter(x=>x.a),tot={};JUDGES.forEach(j=>tot[j.id]={solo:0,miss:0,type:0,n:0});
+ all.forEach(x=>x.a.js.forEach(j=>{const p=x.a.per[j.id];tot[j.id].solo+=p.solo;tot[j.id].miss+=p.miss;tot[j.id].type+=p.type;tot[j.id].n++}));
+ const avg=all.reduce((s,x)=>s+x.a.pct,0)/all.length,dis=all.reduce((s,x)=>s+x.a.dis,0);
+ let h=head+`<div class="audk"><div><b class="${pctCls(avg)}">${num(avg)}٪</b><span>متوسط اتفاق المحكّمين في مواضع الحفظ</span></div><div><b>${aN(all.length)}</b><span>متسابقًا دُقّقت أوراقهم</span></div><div><b>${aN(dis)}</b><span>موضع اختلاف إجمالًا</span></div></div>
+ <div class="card scroll"><h3 style="margin-top:0">مقارنة كل محكّم بأغلبية اللجنة</h3><table class="rk"><thead><tr><th>المحكّم</th><th>أوراق مدقّقة</th><th>علامة انفرد بها</th><th>خطأ لم يعلّمه واتفق عليه الآخران</th><th>اختلاف في نوع الخطأ</th></tr></thead><tbody>${JUDGES.map(j=>`<tr><td><b>${esc(j.ar)}</b></td><td class="num">${aN(tot[j.id].n)}</td><td class="num">${aN(tot[j.id].solo)}</td><td class="num">${aN(tot[j.id].miss)}</td><td class="num">${aN(tot[j.id].type)}</td></tr>`).join('')}</tbody></table></div>`;
+ for(const {id,a} of all){const u=STUM[id];
+  h+=`<details class="card audc"><summary><span class="aname"><b>${esc(u.n)}</b><span class="note">${esc(CATS[u.c].ar)} · ${esc(TX.ar.short[u.m])}</span></span><span class="apill ${pctCls(a.pct)}">${num(a.pct)}٪ اتفاق</span><span class="note">${a.dis?aN(a.dis)+' موضع اختلاف':'لا اختلاف ✓'}</span></summary>`;
+  a.q.forEach((q,qi)=>{const out=P[q.k]?.out||[];
+   h+=`<h4 class="aq">س${aN(qi+1)}: ${esc(q.p)} <span class="note">(${esc(q.k)})</span>${q.cDiff?'<span class="aflag">عدد الأخطاء مختلف</span>':''}</h4>`;
+   if(!q.rows.length&&!a.js.some(j=>q.unloc[j.id])){h+=`<p class="note">لم يعلّم أي محكّم خطأ حفظ في هذا السؤال ✓</p>`;return}
+   h+=`<div class="scroll"><table class="rk audt"><thead><tr><th>الكلمة</th>${a.js.map(j=>`<th>${esc(j.ar)}</th>`).join('')}<th>الحالة</th></tr></thead><tbody>`+
+   q.rows.map(r=>`<tr class="${r.agree?'ag':'dg'}"><td class="aw">${esc(out[r.i]?.w||'#'+r.i)}</td>${r.v.map(x=>`<td>${audCell(x)}</td>`).join('')}<td>${r.agree?'✓ متفق':'⚠ مختلف'}</td></tr>`).join('')+
+   (a.js.some(j=>q.unloc[j.id])?`<tr class="dg"><td>بلا تحديد كلمة</td>${a.js.map(j=>`<td>${q.unloc[j.id]||'—'}</td>`).join('')}<td>للمراجعة</td></tr>`:'')+
+   `<tr class="sum"><td>عدد أخطاء الحفظ</td>${a.js.map(j=>{const c=q.cnt[j.id];return `<td>△${aN(c.r||0)} ○${aN(c.f||0)} □${aN(c.l||0)}</td>`}).join('')}<td></td></tr></tbody></table></div>`});
+  h+=`<div class="ainfo"><b>للعلم فقط (الاختلاف مقبول):</b> ${a.js.map(j=>`${esc(j.ar)}: التجويد ${num(a.sc[j.id].taj)}/١٥، الأداء ${num(a.sc[j.id].ada)}/٥`).join(' · ')}</div></details>`}
+ h+=`<div class="row"><button class="pri" data-pdf="audit">PDF ⤓ تقرير التدقيق</button><span id="pdfMsg" class="note"></span></div>`;
+ const open=[...v.querySelectorAll('details.audc')].map(d=>d.open);v.innerHTML=h;v.dataset.aud='1';v.querySelectorAll('details.audc').forEach((d,i)=>{if(open[i])d.open=true})}
+async function auditPages(){const s=st(),ids=(s?.order||[]).filter(id=>JUDGES.filter(j=>S.marks[mid(j.id,id)]?.submitted).length>=2);
+ const keys=[...new Set(ids.flatMap(id=>(s.q[id]||[]).map(q=>q.k)))];const P={};for(const k of keys){try{P[k]=await passage(k)}catch(e){}}
+ const all=ids.map(id=>({id,a:auditOf(id)})).filter(x=>x.a);const pages=[];
+ const avg=all.length?all.reduce((x,y)=>x+y.a.pct,0)/all.length:100;
+ let p1=pHead('تقرير تدقيق التحكيم','مقارنة مواضع أخطاء الحفظ بين المحكّمين')+`<div class="kp"><div><b>${aS(avg)}٪</b><span>متوسط الاتفاق</span></div><div><b>${aN(all.length)}</b><span>متسابقًا مدقّقًا</span></div><div><b>${aN(all.reduce((x,y)=>x+y.a.dis,0))}</b><span>موضع اختلاف</span></div></div>
+ <p class="tx">يُدقَّق الحفظ فقط (رجوع، فتح، لحن جلي) كلمةً كلمة؛ أما التجويد والأداء فالاختلاف فيهما مقبول.</p>
+ <table class="pt2"><tr><th>المتسابق</th><th>الفئة</th><th>المركز</th><th>نسبة الاتفاق</th><th>مواضع الاختلاف</th></tr>${all.map(x=>`<tr><td class="nm">${esc(STUM[x.id].n)}</td><td>${esc(CATS[STUM[x.id].c].ar)}</td><td>${flag(STUM[x.id].m)}</td><td>${aS(x.a.pct)}٪</td><td>${aN(x.a.dis)}</td></tr>`).join('')}</table>`+pFoot();
+ pages.push(page(p1));
+ for(const {id,a} of all){const u=STUM[id];let h=pHead('تدقيق أوراق المتسابق',`${esc(u.n)} · ${esc(CATS[u.c].ar)} · ${esc(CENTERS[u.m].ar)} · اتفاق ${aS(a.pct)}٪`);
+  a.q.forEach((q,qi)=>{const out=P[q.k]?.out||[];const bad=q.rows.filter(r=>!r.agree);
+   h+=`<h3 class="h3">س${aN(qi+1)}: ${esc(q.p)} (${esc(q.k)})</h3>`;
+   h+=`<table class="pt2"><tr><th>الكلمة</th>${a.js.map(j=>`<th>${esc(j.ar)}</th>`).join('')}<th>الحالة</th></tr>`+(q.rows.length?q.rows.map(r=>`<tr class="${r.agree?'':'tp'}"><td class="nm">${esc(out[r.i]?.w||'')}</td>${r.v.map(x=>`<td>${audCell(x)}</td>`).join('')}<td>${r.agree?'متفق':'مختلف'}</td></tr>`).join(''):`<tr><td colspan="${a.js.length+2}">لا أخطاء حفظ معلّمة</td></tr>`)+
+   `<tr><td>المجموع</td>${a.js.map(j=>{const c=q.cnt[j.id];return `<td>△${aN(c.r||0)} ○${aN(c.f||0)} □${aN(c.l||0)}</td>`}).join('')}<td>${q.cDiff?'مختلف':'متساوٍ'}</td></tr></table>`});
+  h+=`<p class="tx">للعلم (الاختلاف مقبول): ${a.js.map(j=>`${esc(j.ar)} — التجويد ${aS(a.sc[j.id].taj)}، الأداء ${aS(a.sc[j.id].ada)}`).join(' · ')}</p>`+pFoot();pages.push(page(h))}
+ return pages}
 function renderReports(v){const s=st(),ids=s?.order||STU.map(x=>x.id);
  const it=(k,ic,ti,d)=>`<div class="rp"><div class="ri">${ic}</div><div><h3>${ti}</h3><p>${d}</p></div><button class="pri" data-pdf="${k}">PDF ⤓</button></div>`;
  v.innerHTML=demoBar()+`<div class="ban sm">${lang==='ar'?'التقارير والشهادات':'Reports & certificates'}</div>
