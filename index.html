@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حَكَم | تحكيم المسابقة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: formal, calm, an exam-hall instrument — the judges' sheet made live.
    IDEA: the printed monthly-test sheet (crimson→indigo banners, cream paper, △ ○ □ marks) with the Mushaf page on it.
@@ -71,6 +71,25 @@ body.in .wrap{max-width:none}
 .dnx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft)}
 .dcen{display:grid;grid-template-columns:130px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0}.dcen .note{grid-column:1/-1;margin-top:-6px}.dcen .dbar{margin:0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.greet{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border-radius:26px;padding:clamp(22px,3vw,36px) clamp(20px,3.4vw,44px);margin:6px auto 16px;max-width:1100px;color:#fff;background:linear-gradient(125deg,#1d1440 0%,#2f2163 38%,#5a1e45 78%,#7d1b33 100%);border:1.5px solid #c9a24f99;box-shadow:0 24px 50px -24px #2a1d52cc,inset 0 0 0 6px #ffffff08}
+.greet::after{content:"";position:absolute;inset:10px;border:1px solid #c9a24f55;border-radius:20px;pointer-events:none}
+.gpat{position:absolute;inset:0;width:100%;height:100%}
+.garch{position:absolute;inset-inline-start:-10px;bottom:-40px;width:200px;opacity:.35}
+.gtxt{position:relative;z-index:1}
+.gsal{font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(17px,2vw,22px);color:#e8cf8f}
+.gbig{font-family:"Aref Ruqaa",Amiri,serif;font-weight:700;font-size:clamp(46px,7vw,84px);line-height:1.15;margin:2px 0;background:linear-gradient(180deg,#fff4cf 10%,#e1c27a 55%,#b98a2f 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px #0006);animation:gin 1s ease-out}
+.gname{font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(28px,3.6vw,44px);line-height:1.25;color:#fff}
+.gname small{display:block;font-family:Amiri,serif;font-weight:700;font-size:clamp(14px,1.5vw,17px);color:#e8cf8f;letter-spacing:.3px}
+.gorn{display:flex;align-items:center;gap:10px;max-width:420px;margin:10px 0 8px}.gorn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24f,transparent)}
+.gdua{font-family:Amiri,serif;font-size:clamp(15px,1.6vw,18px);color:#ffffffd9;max-width:560px}
+.gclock{position:relative;z-index:1;text-align:center;min-width:210px;padding:18px 22px;border-radius:22px;background:#ffffff12;border:1.5px solid #c9a24faa;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 #ffffff22}
+.gday{font-family:"Aref Ruqaa",Amiri,serif;font-size:24px;color:#e8cf8f}
+.gtime{font-family:Amiri,serif;font-weight:700;font-size:clamp(34px,4vw,46px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 2px 12px #c9a24f55}
+.ghij{font-size:16px;color:#fff;margin-top:4px}.ggreg{font-size:14px;color:#ffffffb3}
+@keyframes gin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:760px){.greet{grid-template-columns:minmax(0,1fr)}.gclock{min-width:0}.garch{display:none}}
+.dc .dn{position:relative;width:58px;height:58px;display:grid;place-items:center;min-width:58px}.dc .dn svg{position:absolute;inset:0;width:100%;height:100%}.dc .dn b{position:relative;color:#fff;font-size:22px}
+.dc{background:linear-gradient(160deg,var(--paper) 60%,light-dark(#f6eed6,#2a2348));border-inline-start:6px solid #c9a24f;transition:transform .2s,box-shadow .2s}.dc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #2a1d52aa}
 .dash{max-width:1100px;margin:6px auto 0}
 .dhero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(120deg,#2a1d52,#3b2a6b 45%,#8e1c33);color:#fff;border-radius:22px;padding:22px 26px;border-bottom:5px solid #c9a24f}
 .dseal svg{width:74px;height:74px}.dk{color:#e8cf8f;font-size:15px}
@@ -459,7 +478,7 @@ function renderChrome(){document.documentElement.lang=lang;document.documentElem
  const tabs=['dash','stage','roster','order','results','reports'].concat(me?['settings']:[]);$('tabs').innerHTML=tabs.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('');
  $('jcards').innerHTML=JUDGES.map(j=>`<button class="jt ${pickJ===j.id?'on':''}" data-j="${j.id}" role="tab" aria-selected="${pickJ===j.id}">${esc(L(j))}<small>${esc(j.head?t('head'):t('judge'))}</small></button>`).join('')}
 let pickJ=JUDGES[0].id;
-function afterData(){renderSync();if(me)renderSide();
+function afterData(){renderSync();if(me){renderSide();renderWel()}
  const s=st();if(s?.phase==='live'){const sid=s.order[s.cur];if(lastCur!==null&&lastCur!==sid)showCall(sid);lastCur=sid;
   const cid=s.callId||sid;if(me&&subs(sid).length===JUDGES.length&&advancing!==cid){advancing=cid;countdown(sid,cid)}}else lastCur=s?.order?.[s?.cur]??null;
  if(me)renderMain()}
@@ -471,13 +490,25 @@ function renderMain(){const v=$('appV');if(view==='stage')return renderStage(v);
 function myMark(sid){const id=mid(me.id,sid);return S.marks[id]||lsGet('hk_draft_'+id,null)||{id,j:me.id,sid,q:[],ada:5,tajAdj:0,notes:'',submitted:false}}
 
 
+
+function greetHTML(){if(!me)return '';setTimeout(tickClock,0);const nm=me.ar,ttl=me.head?'فضيلة رئيس لجنة التحكيم':'فضيلة عضو لجنة التحكيم';
+ return `<div class="greet"><svg class="gpat" aria-hidden="true"><defs><pattern id="gstar" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e1c27a" stroke-width="1"><rect x="18" y="18" width="28" height="28"/><rect x="18" y="18" width="28" height="28" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5"/><path d="M0 0L18 18M64 0L46 18M0 64L18 46M64 64L46 46"/></g></pattern><radialGradient id="gfade" cx="72%" cy="40%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></radialGradient><mask id="gmask"><rect width="100%" height="100%" fill="url(#gfade)"/></mask></defs><rect width="100%" height="100%" fill="url(#gstar)" opacity=".22" mask="url(#gmask)"/></svg>
+ <svg class="garch" viewBox="0 0 200 260" aria-hidden="true"><path d="M10 260V110C10 50 100 8 100 8S190 50 190 110v150" fill="none" stroke="#c9a24f" stroke-width="2.5"/><path d="M26 260V116C26 66 100 30 100 30s74 36 74 86v144" fill="none" stroke="#c9a24f" stroke-width="1" opacity=".7"/><path d="M100 46l5 9 10-2-2 10 9 5-9 5 2 10-10-2-5 9-5-9-10 2 2-10-9-5 9-5-2-10 10 2z" fill="#c9a24f"/><circle cx="100" cy="64" r="4" fill="#2a1d52"/></svg>
+ <div class="gtxt" dir="rtl" lang="ar"><div class="gsal">السَّلامُ عليكم ورحمةُ اللهِ وبركاتُه</div><div class="gbig">حيّاكم الله</div><div class="gname"><small>${esc(ttl)}</small>${esc(nm)}</div><div class="gorn"><i></i><svg viewBox="0 0 40 40" width="18" height="18"><path d="M20 2l4.6 6.9 8.1-1.6-1.6 8.1L38 20l-6.9 4.6 1.6 8.1-8.1-1.6L20 38l-4.6-6.9-8.1 1.6 1.6-8.1L2 20l6.9-4.6-1.6-8.1 8.1 1.6z" fill="#c9a24f"/></svg><i></i></div><div class="gdua">جعل الله تحكيمكم أمانةً مقبولة، وبارك في جهودكم في خدمة كتابه الكريم</div></div>
+ <div class="gclock"><div class="gday" id="gDay"></div><div class="gtime" id="gTime"></div><div class="ghij" id="gHij"></div><div class="ggreg" id="gGreg"></div></div></div>`}
+function tickClock(){const d=new Date(),T=$('gTime');if(!T)return;
+ try{T.textContent=new Intl.DateTimeFormat('ar-EG',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true}).format(d);
+ $('gDay').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long'}).format(d);
+ $('gHij').textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(d);
+ $('gGreg').textContent=new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){T.textContent=d.toLocaleTimeString()}}
+setInterval(tickClock,1000);
 function dashHTML(s,live){const N=n=>lang==='ar'?arN(n):n,done=STU.filter(x=>statusOf(x.id)==='d').length,ar=lang==='ar';
  const ctl=!s?.order?`<div class="dctl"><div><b>${esc(t('draw'))}</b><label class="row"><input type="radio" name="md" value="cat" checked> ${esc(t('modeCat'))}</label><label class="row"><input type="radio" name="md" value="all"> ${esc(t('modeAll'))}</label></div><div class="row"><button class="pri" id="drawBtn">${esc(t('draw'))}</button><button id="demoBtn">${esc(t('demoStart'))}</button></div></div>`
   :`<div class="dctl"><div><b>${esc(t('done'))}</b></div><div class="row"><button class="pri" data-v="results">${t('results')}</button><button data-v="reports">${ar?'التقارير والشهادات':'Reports & certificates'}</button></div></div>`;
- return `<div class="dash"><div class="dhero"><div class="dseal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24f" stroke-width="1.5"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#c9a24f" stroke-width="1.6"/></svg></div>
+ return `<div class="dash">${greetHTML()}<div class="dhero"><div class="dseal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24f" stroke-width="1.5"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#c9a24f" stroke-width="1.6"/></svg></div>
  <div><div class="dk">${ar?'لوحة التحكيم':'Judging dashboard'}</div><h1>${esc(t('title'))}</h1><p>${esc(L(CENTERS.N))} · ${esc(L(CENTERS.U))}</p></div>
  <div class="dtot"><b>${N(STU.length)}</b><span>${esc(t('totalStu'))}</span>${s?.order?`<small>${N(done)} ${esc(t('completed'))}</small>`:''}</div></div>
- <div class="dcats">${CAT_ORDER.map(c=>{const l=STU.filter(x=>x.c===c),dn=l.filter(x=>statusOf(x.id)==='d').length;return `<div class="dc"><div class="dn">${N(l.length)}</div><div class="dl"><b>${esc(L(CATS[c]))}</b><span>${esc(L(CATS[c].from))}</span><span class="dm">${['N','U'].map(m=>`${esc(t('short')[m])} ${N(l.filter(x=>x.m===m).length)}`).join(' · ')}${s?.order?` · ✓ ${N(dn)}`:''}</span></div></div>`}).join('')}</div>
+ <div class="dcats">${CAT_ORDER.map(c=>{const l=STU.filter(x=>x.c===c),dn=l.filter(x=>statusOf(x.id)==='d').length;return `<div class="dc"><div class="dn"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l4.6 6.9 8.1-1.6-1.6 8.1L38 20l-6.9 4.6 1.6 8.1-8.1-1.6L20 38l-4.6-6.9-8.1 1.6 1.6-8.1L2 20l6.9-4.6-1.6-8.1 8.1 1.6z" fill="#8e1c33" stroke="#c9a24f" stroke-width="1.5"/></svg><b>${N(l.length)}</b></div><div class="dl"><b>${esc(L(CATS[c]))}</b><span>${esc(L(CATS[c].from))}</span><span class="dm">${['N','U'].map(m=>`${esc(t('short')[m])} ${N(l.filter(x=>x.m===m).length)}`).join(' · ')}${s?.order?` · ✓ ${N(dn)}`:''}</span></div></div>`}).join('')}</div>
  ${live?'':ctl+'<p class="note" style="text-align:center">'+(ar?'تظهر ورقة التحكيم والمصحف عند استدعاء المتسابق إلى المنصة.':'The judging sheet and Mushaf open when a contestant is called to the stage.')+'</p>'}</div>`}
 function renderDash(v){const s=st(),N=n=>lang==='ar'?arN(n):n,ar=lang==='ar';let h=demoBar()+dashHTML(s,s?.phase==='live');
  if(s?.order){const done=STU.filter(x=>statusOf(x.id)==='d').length,pct=done/STU.length*100;
@@ -656,7 +687,7 @@ async function callNow(sid,doWipe){if(doWipe)await wipe(sid);const s=JSON.parse(
  if(!(cur===sid&&s.phase==='live')){const o=s.order.filter(x=>x!==sid);let pos;if(s.phase==='done')pos=o.length;else pos=o.indexOf(cur);o.splice(pos,0,sid);s.order=o;s.cur=pos;s.phase='live'}
  s.q[sid]=genQs(sid,s);s.callId=Math.random().toString(36).slice(2);qTab=0;stageKey='';view='stage';if(lastCur===sid)lastCur=null;saveState(s);renderChrome()}
 
-function renderWel(){const w=$('wel');w.classList.toggle('hide',!me);if(!me)return;w.innerHTML=`<div class="wel"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.3L17.5 20 12 16.6 6.5 20 8 13.3 3 9l6.4-.8z" fill="#c9a24f"/></svg><div><b>${esc(t('hi'))}، ${esc(L(me))}</b><br><span>${esc(t('hiMsg'))}</span></div></div>`}
+function renderWel(){const w=$('wel'),dashy=view==='dash'||(view==='stage'&&st()?.phase!=='live');w.classList.toggle('hide',!me||dashy);if(!me||dashy)return;w.innerHTML=`<div class="wel"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.3L17.5 20 12 16.6 6.5 20 8 13.3 3 9l6.4-.8z" fill="#c9a24f"/></svg><div><b>${esc(t('hi'))}، ${esc(L(me))}</b><br><span>${esc(t('hiMsg'))}</span></div></div>`}
 function showThanks(sid){const u=STUM[sid],h=JUDGES.find(j=>j.head);const msg=(me.head?t('thxHead'):t('thxMsg')).replace('{s}',u.n).replace('{h}',L(h));
  const c=$('call');c.innerHTML=`<div class="thx"><div class="ic">✓</div><h3>${esc(t('thx'))}، ${esc(L(me))}</h3><p>${esc(msg)}</p><button class="pri" id="thxOk">${esc(t('close'))}</button></div>`;c.classList.remove('hide');clearTimeout(showThanks.t);showThanks.t=setTimeout(()=>c.classList.add('hide'),5000)}
 function openReview(){const sid=st().order[st().cur],u=STUM[sid],m=JSON.parse(JSON.stringify(myMark(sid)));readInputs(m);saveMark(m,false);const sc=judgeScore(m,sid),qs=st().q[sid]||[],N=n=>num(n);
