@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حَكَم | تحكيم المسابقة</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="حَكَم">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a1d52">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +21,7 @@
    PICTURE: the Mushaf passage itself, every word tappable, marks drawn on the words.
    COLOUR and TYPE: cream paper, crimson #b3263a → indigo #3b2a6b, sheet blue #33489a; Tajawal for UI, Amiri Quran for the text.
    LAYOUT: one column sheet; banner, student box with score square, question tabs, Mushaf, score table. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf6e3,#16132a);--paper:light-dark(#fffdf3,#201c38);--ink:light-dark(#1d1a2e,#f3ecd8);--mute:light-dark(#6b6478,#b3abc4);--line:light-dark(#3a3550,#8f88a8);--soft:light-dark(#efe7cc,#2c2647);--cr:#b3263a;--in:#3b2a6b;--bl:light-dark(#33489a,#8ea2ec);--ok:light-dark(#1f7a4d,#6fd39e);--grad:linear-gradient(90deg,#3b2a6b,#b3263a)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f2,#16132a);--paper:light-dark(#ffffff,#201c38);--ink:light-dark(#1d1a2e,#f3ecd8);--mute:light-dark(#6b6478,#b3abc4);--line:light-dark(#3a3550,#8f88a8);--soft:light-dark(#ebe8df,#2c2647);--cr:#b3263a;--in:#3b2a6b;--bl:light-dark(#33489a,#8ea2ec);--ok:light-dark(#1f7a4d,#6fd39e);--grad:linear-gradient(90deg,#3b2a6b,#b3263a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 Amiri,Tajawal,"Segoe UI",Tahoma,serif;overflow-x:clip}
@@ -89,7 +98,7 @@ body.in .wrap{max-width:none}
 @keyframes gin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:760px){.greet{grid-template-columns:minmax(0,1fr)}.gclock{min-width:0}.garch{display:none}}
 .dc .dn{position:relative;width:58px;height:58px;display:grid;place-items:center;min-width:58px}.dc .dn svg{position:absolute;inset:0;width:100%;height:100%}.dc .dn b{position:relative;color:#fff;font-size:22px}
-.dc{background:linear-gradient(160deg,var(--paper) 60%,light-dark(#f6eed6,#2a2348));border-inline-start:6px solid #c9a24f;transition:transform .2s,box-shadow .2s}.dc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #2a1d52aa}
+.dc{background:linear-gradient(160deg,var(--paper) 60%,light-dark(#f2f0ea,#2a2348));border-inline-start:6px solid #c9a24f;transition:transform .2s,box-shadow .2s}.dc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #2a1d52aa}
 .dash{max-width:1100px;margin:6px auto 0}
 .dhero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(120deg,#2a1d52,#3b2a6b 45%,#8e1c33);color:#fff;border-radius:22px;padding:22px 26px;border-bottom:5px solid #c9a24f}
 .dseal svg{width:74px;height:74px}.dk{color:#e8cf8f;font-size:15px}
@@ -144,7 +153,7 @@ body:not(.in) .top{display:none}
 .lgQ{font-family:"Amiri Quran",Amiri,serif!important;font-weight:400!important;color:#f3dfa2!important;font-size:clamp(24px,min(2.8vw,4vh),34px)!important;line-height:2.1;opacity:1;filter:none;text-shadow:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#2b1f55;border:1px solid #c9a24f88;border-radius:16px;padding:8px 26px 10px;position:relative;z-index:2;box-shadow:0 10px 30px -12px #0009}.lgMid{position:relative;z-index:2}.lgQ small{display:block;font-family:Amiri,serif;font-size:14px;line-height:1.4;color:#e8cf8fcc;letter-spacing:.3px}
 .lgFoot{font-size:14px;color:#ffffffb3}
 .lgArt .bb{position:absolute;border:1.5px solid #c9a24f55;border-radius:50%}
-.lgSide{display:grid;place-items:center;padding:28px 18px;background:light-dark(#f4f1e8,#16132a)}
+.lgSide{display:grid;place-items:center;padding:28px 18px;background:light-dark(#f7f6f2,#16132a)}
 .lgCard{width:min(460px,100%);background:var(--paper);border:1.5px solid light-dark(#ece3c6,#2c2647);border-radius:30px;padding:34px 32px;box-shadow:0 30px 60px -30px #0004}
 .lgTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lgPortal{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px}.lgPortal .lb{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--soft);display:grid;place-items:center}
@@ -156,7 +165,7 @@ body:not(.in) .top{display:none}
 .jt small{font-size:12px;font-weight:400}
 .jt.on{color:var(--ink);border-bottom-color:var(--in)}
 .lgCard label{display:block;font-weight:700;margin-bottom:8px}
-.pw{position:relative}.pw input{width:100%;font-size:20px;letter-spacing:4px;border:1.5px solid var(--soft);border-radius:14px;padding:14px 16px;padding-inline-end:56px;background:light-dark(#faf8f2,#1b1830)}
+.pw{position:relative}.pw input{width:100%;font-size:20px;letter-spacing:4px;border:1.5px solid var(--soft);border-radius:14px;padding:14px 16px;padding-inline-end:56px;background:light-dark(#f9f8f5,#1b1830)}
 .pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;min-width:44px;font-size:20px;color:var(--mute)}
 #pinGo{width:100%;margin-top:20px;min-height:56px;font-size:20px;border-radius:14px;background:linear-gradient(90deg,#3b2a6b,#8e1c33)}
 @media(min-width:901px){.login{min-height:100vh;min-height:100dvh}.lgArt{height:100vh;height:100dvh;position:sticky;top:0}.lgArt .fr{min-height:0;height:100%;padding:clamp(16px,3vh,34px) clamp(18px,3vw,36px)}.lgMid{gap:clamp(4px,1.2vh,10px);padding:clamp(4px,1.5vh,20px) 0;min-height:0}.lgMid svg.lgBook{width:min(320px,70%,36vh)}.lgMid h2{font-size:clamp(22px,min(3.4vw,4.8vh),42px)}.lgQ{font-size:clamp(17px,min(2.2vw,3.2vh),27px)}.lgFoot{font-size:clamp(12px,1.8vh,14px)}}
@@ -263,7 +272,7 @@ body:not(.in) .top{display:none}
 .sum span{display:block;font-size:13px;color:var(--mute)}
 .sum b{font-size:26px;font-variant-numeric:tabular-nums}.sum b small{font-size:13px;font-weight:500;color:var(--mute)}
 .side label{display:block;font-size:14px;color:var(--mute);margin-top:8px}
-.side input,.side textarea{width:100%;border:1.5px solid var(--soft);border-radius:12px;padding:10px;background:light-dark(#faf6ea,#1b1830);font-size:16px;margin-top:4px}
+.side input,.side textarea{width:100%;border:1.5px solid var(--soft);border-radius:12px;padding:10px;background:light-dark(#f9f8f5,#1b1830);font-size:16px;margin-top:4px}
 table{border-collapse:collapse;width:100%}
 th,td{border:1.5px solid var(--line);padding:6px 8px;text-align:center}
 th{background:var(--soft);font-weight:800}
