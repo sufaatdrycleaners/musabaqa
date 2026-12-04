@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حَكَم | تحكيم المسابقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, an exam-hall instrument — the judges' sheet made live.
+   IDEA: the printed monthly-test sheet (crimson→indigo banners, cream paper, △ ○ □ marks) with the Mushaf page on it.
+   PICTURE: the Mushaf passage itself, every word tappable, marks drawn on the words.
+   COLOUR and TYPE: cream paper, crimson #b3263a → indigo #3b2a6b, sheet blue #33489a; Tajawal for UI, Amiri Quran for the text.
+   LAYOUT: one column sheet; banner, student box with score square, question tabs, Mushaf, score table. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6e3,#16132a);--paper:light-dark(#fffdf3,#201c38);--ink:light-dark(#1d1a2e,#f3ecd8);--mute:light-dark(#6b6478,#b3abc4);--line:light-dark(#3a3550,#8f88a8);--soft:light-dark(#efe7cc,#2c2647);--cr:#b3263a;--in:#3b2a6b;--bl:light-dark(#33489a,#8ea2ec);--ok:light-dark(#1f7a4d,#6fd39e);--grad:linear-gradient(90deg,#3b2a6b,#b3263a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 17px/1.6 Amiri,Tajawal,"Segoe UI",Tahoma,serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:6px 14px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.pri{background:var(--grad);color:#fff;border:0}
+.wrap{max-width:1320px;margin:0 auto;padding:12px max(3vw,12px) 90px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px max(3vw,12px);background:var(--paper);border-bottom:2px solid var(--soft);position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px}
+.brand svg{width:34px;height:34px}
+.who{font-size:14px;color:var(--mute)}
+.who b{color:var(--ink)}
+.sync{font-size:13px;padding:2px 10px;border-radius:20px;background:var(--soft)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px max(3vw,12px) 0;max-width:1320px;margin:0 auto}
+.tabs button{flex:none;border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0}
+.tabs button.on{border-bottom-color:var(--cr);color:var(--cr)}
+.ban{background:var(--grad);color:#fff;border-radius:14px;padding:10px 18px;text-align:center;font-weight:800;font-size:clamp(20px,4vw,30px);line-height:1.25;margin:14px auto 8px;max-width:760px}
+.ban.sm{font-size:clamp(16px,3vw,21px);max-width:520px;padding:6px 16px;margin-top:0;background:linear-gradient(90deg,#b3263a,#3b2a6b)}
+</style>
+<header class="top">
+  <button id="menuBtn" class="hide" aria-label="menu">☰</button><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#b3263a"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#g)"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#b3263a" stroke-width="1.6"/></svg><span id="appName">حَكَم</span></div>
+  <div class="who" id="who"></div>
+  <div style="display:flex;gap:6px;align-items:center"><span class="sync" id="sync">…</span><button id="langBtn">English</button><button id="outBtn" class="hide"></button></div>
+</header>
+<nav class="tabs hide" id="tabs"></nav>
+<style>
+.rail{position:fixed;left:0;top:0;bottom:0;width:310px;z-index:15;background:var(--paper);border-right:2px solid var(--soft);overflow-y:auto;padding:14px 14px 40px;transition:transform .25s}
+body.in .top,body.in .wrap,body.in .tabs,body.in .welw{margin-left:310px}
+body.in .wrap{max-width:none}
+#menuBtn{min-width:44px;padding:4px 10px}
+.bk{position:fixed;inset:0;z-index:14;background:#0006}
+@media(min-width:1101px){#menuBtn{display:none}.bk{display:none}}
+@media(max-width:1100px){body.in .top,body.in .wrap,body.in .tabs,body.in .welw{margin-left:0}.rail{transform:translateX(-102%);box-shadow:10px 0 30px -10px #0006}.rail.open{transform:none}}
+.nav{display:grid;gap:6px}
+.nav button{text-align:start;border:0;background:transparent;border-radius:12px;font-size:17px}
+.nav button.on{background:var(--grad);color:#fff}
+.tally{background:var(--soft);border-radius:14px;padding:12px;margin:14px 0}
+.tally .big{font-size:34px;font-weight:800;line-height:1}
+.tally .bar{height:8px;background:var(--paper);border-radius:6px;margin:8px 0}
+.tally .bar i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.tally .cs{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+.dg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;max-width:1100px;margin:14px auto 0}
+.dg2 .card{margin:0}.dh{margin:0 0 12px;font-size:21px;color:var(--in)}
+.dprog{display:flex;align-items:baseline;gap:10px}.dprog b{font-size:40px;color:var(--cr);line-height:1}
+.dbar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin:8px 0 12px}.dbar i{display:block;height:100%;background:var(--grad);border-radius:8px}.dbar.sm{height:8px;margin:0}
+.dbar i.cN{background:#0f6b5c}.dbar i.cU{background:#3b2a6b}
+.drow{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.dsub{margin:14px 0 6px;color:var(--mute);font-size:15px}
+.dnx{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--soft)}
+.dcen{display:grid;grid-template-columns:130px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0}.dcen .note{grid-column:1/-1;margin-top:-6px}.dcen .dbar{margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dash{max-width:1100px;margin:6px auto 0}
+.dhero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:linear-gradient(120deg,#2a1d52,#3b2a6b 45%,#8e1c33);color:#fff;border-radius:22px;padding:22px 26px;border-bottom:5px solid #c9a24f}
+.dseal svg{width:74px;height:74px}.dk{color:#e8cf8f;font-size:15px}
+.dhero h1{margin:2px 0;font-size:clamp(24px,3.6vw,38px);line-height:1.15}.dhero p{margin:0;opacity:.85;font-size:15px}
+.dtot{text-align:center;background:#ffffff18;border:1px solid #ffffff33;border-radius:18px;padding:10px 20px}
+.dtot b{display:block;font-size:52px;line-height:1}.dtot span{font-size:15px}.dtot small{display:block;color:#e8cf8f;font-size:13px}
+.dcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0}
+.dc{display:flex;gap:14px;align-items:center;background:var(--paper);border:1.5px solid var(--soft);border-radius:18px;padding:14px 16px;border-inline-start:6px solid var(--cr)}
+.dc .dn{font-size:40px;font-weight:700;color:var(--cr);min-width:52px;text-align:center;line-height:1}
+.dc .dl{display:grid}.dc .dl b{font-size:20px}.dc .dl span{font-size:13px;color:var(--mute)}.dc .dm{color:var(--ink)!important;font-weight:700}
+.dctl{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;background:var(--paper);border:1.5px solid var(--soft);border-radius:18px;padding:14px 18px}
+.dctl b{font-size:19px}.dctl label{margin:4px 0;font-size:15px}
+@media(max-width:700px){.dhero{grid-template-columns:minmax(0,1fr)}.dseal{display:none}}
+.shHead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.shName{font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.2}
+.shBadge{display:inline-flex;align-items:center;gap:6px;border-radius:24px;padding:4px 14px;font-weight:700;font-size:16px;color:#fff}
+.shBadge.cat{background:var(--cr)}.shBadge.cN{background:#0f6b5c}.shBadge.cU{background:#3b2a6b}.shBadge svg{width:12px;height:14px}
+.shLab{font-size:14px;color:var(--mute)}
+.cn{font-size:13px;color:var(--mute);margin:8px 0 4px;display:flex;gap:6px;align-items:center}.cn .fl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:4px 10px 10px 4px;padding:1px 8px;color:#fff}.cn .fl svg{width:10px;height:12px}.cn .fN{background:#0f6b5c}.cn .fU{background:#3b2a6b}
+.cg h4{margin:14px 0 6px;display:flex;justify-content:space-between;font-size:15px;color:var(--cr)}
+.sb{display:block;width:100%;text-align:start;border:1.5px solid var(--soft);border-radius:12px;padding:6px 10px;margin:0 0 6px;min-height:52px;font-weight:700}
+.sb .fl{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:4px 10px 10px 4px;padding:1px 8px;color:#fff;margin-bottom:2px}
+.sb .fl svg{width:10px;height:12px}
+.sb .fN{background:#0f6b5c}.sb .fU{background:#3b2a6b}
+.sb .nm{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.sb .st{font-size:12px;font-weight:700;white-space:nowrap;color:var(--mute)}
+.sb.done{background:light-dark(#dff3e7,#173a29);border-color:var(--ok)}
+.sb.done .st{color:var(--ok)}
+.sb.now{border-color:var(--cr);box-shadow:0 0 0 2px var(--cr) inset}
+.sb.now .st{color:var(--cr)}
+.demo{background:#c27a00;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.demo button{background:#fff;color:#8a4f00;border:0}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 16px}.roster .cg h4{margin-top:4px}
+.dlLink{display:inline-block;background:var(--grad);color:#fff!important;border-radius:12px;padding:10px 18px;text-decoration:none;font-weight:700;margin-top:6px}
+.danger{border-color:var(--cr);color:var(--cr);width:100%;margin-top:8px}
+</style>
+<aside id="side" class="rail hide"></aside><div id="bk" class="bk hide"></div>
+
+<style>
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);direction:ltr}
+.login>*{direction:var(--dir,rtl)}
+body:not(.in) .top{display:none}
+.lgArt{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#3b2a6b 0%,#2a1d52 45%,#1b1238 100%);color:#fff;padding:22px}
+.lgArt .fr{position:relative;height:100%;min-height:560px;border:1.5px solid #c9a24f88;border-radius:30px;padding:34px 36px;display:flex;flex-direction:column}
+.lgBrand{display:flex;align-items:center;gap:14px}.lgBrand .lb{width:64px;height:64px;border-radius:16px;background:#fff8e2;display:grid;place-items:center}
+.lgBrand b{font-size:26px;letter-spacing:.5px}.lgBrand span{display:block;font-size:14px;color:#e8cf8f;font-weight:400}
+.lgMid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px 0}
+.lgMid svg.lgBook{width:min(320px,70%);height:auto;filter:drop-shadow(0 18px 30px #0008)}
+.lgMid h2{margin:8px 0 0;font-size:clamp(28px,3.4vw,42px);line-height:1.2}
+.lgRule{display:flex;align-items:center;gap:10px;width:min(420px,90%);color:#c9a24f}.lgRule i{flex:1;height:1px;background:#c9a24f99}
+.lgQ{font-size:clamp(20px,2.2vw,27px);color:#f1dc9f;font-family:Amiri,serif}
+.lgSub2{color:#ffffffcc;font-size:16px}
+.lgFoot{font-size:14px;color:#ffffffb3}
+.lgArt .bb{position:absolute;border:1.5px solid #c9a24f55;border-radius:50%}
+.lgSide{display:grid;place-items:center;padding:28px 18px;background:light-dark(#f4f1e8,#16132a)}
+.lgCard{width:min(460px,100%);background:var(--paper);border:1.5px solid light-dark(#ece3c6,#2c2647);border-radius:30px;padding:34px 32px;box-shadow:0 30px 60px -30px #0004}
+.lgTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lgPortal{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:17px}.lgPortal .lb{width:52px;height:52px;border-radius:14px;border:1.5px solid var(--soft);display:grid;place-items:center}
+.lgTop button{min-height:38px;font-size:14px;padding:4px 12px}
+.lgCard h1{font-size:clamp(34px,4vw,46px);margin:22px 0 4px;line-height:1.1}
+.lgCard .hint{color:var(--mute);margin:0 0 22px;font-size:17px}
+.jtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1.5px solid var(--soft);margin-bottom:22px}
+.jt{border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;margin-bottom:-1.5px;padding:10px 4px;font-size:17px;line-height:1.3;color:var(--mute);display:grid}
+.jt small{font-size:12px;font-weight:400}
+.jt.on{color:var(--ink);border-bottom-color:var(--in)}
+.lgCard label{display:block;font-weight:700;margin-bottom:8px}
+.pw{position:relative}.pw input{width:100%;font-size:20px;letter-spacing:4px;border:1.5px solid var(--soft);border-radius:14px;padding:14px 16px;padding-inline-end:56px;background:light-dark(#faf8f2,#1b1830)}
+.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;min-width:44px;font-size:20px;color:var(--mute)}
+#pinGo{width:100%;margin-top:20px;min-height:56px;font-size:20px;border-radius:14px;background:linear-gradient(90deg,#3b2a6b,#8e1c33)}
+@media(max-width:900px){.login{grid-template-columns:minmax(0,1fr)}.lgArt .fr{min-height:0}.lgMid svg.lgBook{width:180px}.lgArt{padding:12px}}
+.err{color:var(--cr);font-weight:700;min-height:24px;margin-top:6px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section id="loginV" class="login">
+ <div class="lgArt"><div class="fr"><div class="lgBrand"><div class="lb"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#b3263a"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#g2)"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#b3263a" stroke-width="1.6"/></svg></div><div><b>حَكَم</b><span id="lgBr">نظام تحكيم المسابقات القرآنية</span></div></div>
+  <div class="lgMid"><svg class="lgBook" viewBox="0 0 240 170" aria-hidden="true"><defs><linearGradient id="pgL" x1="0" x2="1"><stop offset="0" stop-color="#fff8e2"/><stop offset="1" stop-color="#efe2bf"/></linearGradient><linearGradient id="pgR" x1="1" x2="0"><stop offset="0" stop-color="#fff8e2"/><stop offset="1" stop-color="#efe2bf"/></linearGradient></defs>
+<path d="M18 150 L120 162 L222 150 L222 158 L120 170 L18 158Z" fill="#6b1528"/>
+<path d="M120 40 C92 22 52 20 22 28 L22 148 C52 140 92 142 120 160Z" fill="url(#pgL)"/><path d="M120 40 C148 22 188 20 218 28 L218 148 C188 140 148 142 120 160Z" fill="url(#pgR)"/>
+<path d="M120 40 V160" stroke="#c9a24f" stroke-width="2"/>
+<g stroke="#8e1c33" stroke-width="2.4" stroke-linecap="round" opacity=".55"><path d="M40 52h62M36 66h68M38 80h64M36 94h68M38 108h64M36 122h66M40 136h60"/><path d="M138 52h62M136 66h68M138 80h64M136 94h68M138 108h64M136 122h66M140 136h60"/></g>
+<rect x="44" y="34" width="56" height="10" rx="5" fill="#c9a24f"/><rect x="140" y="34" width="56" height="10" rx="5" fill="#c9a24f"/>
+<path d="M120 6 l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#c9a24f"/></svg><h2 id="lgTitle">مسابقة القرآن الكريم بين المراكز</h2><div class="lgRule"><i></i>◇<i></i></div><div class="lgQ">«خيرُكم مَن تعلَّم القرآنَ وعلَّمه»</div><div class="lgSub2">مركز ذا النورين · مركز نور الأمة</div></div>
+  <div class="lgFoot" id="lgFoot">لجنة التحكيم: الدكتور يحيى · الأستاذ عبد العزيز · الأستاذ محمد</div>
+  <span class="bb" style="width:230px;height:230px;bottom:-90px;right:-40px"></span><span class="bb" style="width:140px;height:140px;bottom:40px;right:60px"></span><span class="bb" style="width:180px;height:180px;top:-70px;left:-60px"></span></div></div>
+ <div class="lgSide"><div class="lgCard"><div class="lgTop"><div class="lgPortal"><div class="lb"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#b3263a"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#g2)"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#b3263a" stroke-width="1.6"/></svg></div><span id="lgSub">بوابة لجنة التحكيم</span></div><button id="langBtn2" type="button">English</button></div>
+  <h1 id="lgH">تسجيل الدخول</h1><p class="hint" id="lgHint">اختر اسمك، ثم أدخل كلمة المرور.</p>
+  <div class="jtabs" id="jcards" role="tablist"></div>
+  <label for="pinIn" id="lgPw">كلمة المرور</label><div class="pw"><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"><button type="button" id="eyeBtn" aria-label="show"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <button class="pri" id="pinGo">دخول</button><div class="err" id="pinErr"></div></div></div>
+</section>
+
+<style>
+.card{background:var(--paper);border:1.5px solid var(--soft);border-radius:18px;padding:16px;margin:12px 0}
+.shTop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--paper);border:1.5px solid var(--soft);border-radius:18px;padding:12px 16px;margin-top:12px}
+.shTop h2{margin:0;font-size:clamp(19px,3vw,25px);line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:13px;background:var(--soft);border-radius:20px;padding:2px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.qbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.qtabs{display:flex;gap:8px;flex-wrap:wrap}
+.qtabs button{border-radius:24px;min-width:70px;position:relative;font-size:17px}
+.qtabs button.on{background:var(--cr);color:#fff;border-color:var(--cr)}
+.qtabs .bd{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--cr);color:#fff;font-size:12px;margin-inline-start:6px;padding:0 5px}
+.qtabs button.on .bd{background:#fff;color:var(--cr)}
+.tot{font-size:clamp(28px,4vw,38px);font-weight:800;font-variant-numeric:tabular-nums}
+.tot small{font-size:16px;font-weight:500;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+.qcard{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--paper);border:1.5px solid var(--soft);border-radius:18px;padding:14px 16px}
+.qcard h3{margin:0;font-size:clamp(18px,2.6vw,24px)}
+.qcard p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.qcard .pr{color:var(--ink);font-weight:700;font-size:16px}
+.ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ctl .ln{font-weight:700;white-space:nowrap;padding:0 4px}
+.ctl button{min-width:44px;padding:4px 10px}
+.frame{margin-top:12px;border-radius:16px;overflow:hidden;border:1.5px solid var(--soft);background:light-dark(#fffcf1,#1b1830)}
+.mus{font-family:Amiri,"Amiri Quran",serif;font-weight:700;font-size:clamp(24px,3.4vw,34px);line-height:2.6;text-align:justify;direction:rtl;padding:18px clamp(14px,3vw,30px);min-height:240px}
+.mus .w{cursor:pointer;border-radius:6px;padding:0 2px;position:relative;transition:background .15s}
+.mus .w:hover{background:light-dark(#f3e6c0,#3a3157)}
+.mus .w.sel{background:light-dark(#ffe39a,#5b4a1d)}
+.mus .w[data-m]{border-bottom:3px solid var(--mk);background:var(--mkb)}
+.mus .w[data-m^=r]{--mk:#2f4fb0;--mkb:light-dark(#e4eafb,#25305a)}
+.mus .w[data-m^=f]{--mk:#7b3fa8;--mkb:light-dark(#f0e3f3,#3b2650)}
+.mus .w[data-m^=l]{--mk:#c0262d;--mkb:light-dark(#fbe3e1,#4a2228)}
+.mus .w[data-m^=t]{--mk:#16805a;--mkb:light-dark(#dff1e8,#1d3d31)}
+.mus .w[data-b]::after{content:attr(data-b);position:absolute;top:-.55em;left:50%;transform:translateX(-50%);font:800 15px/1 Amiri,Tajawal,serif;color:var(--mk);white-space:nowrap;direction:ltr}
+.mus .an{color:#9b2335;white-space:nowrap}
+.mus .sh{margin:4px calc(-1*clamp(14px,3vw,30px)) 6px;background:linear-gradient(#8e1c33,#6b1528);color:#fff;text-align:center;border-top:5px solid #c9a24f;border-bottom:5px solid #c9a24f;line-height:2.4}
+.mus .sh:first-child{margin-top:-18px}
+.mus .bs{text-align:center}
+.mus .bx{opacity:.33}
+.mus .w[data-g]{background:var(--gb);border-bottom:3px double var(--gk);border-radius:0}
+.mus .w[data-g=r]{--gk:#2f4fb0;--gb:light-dark(#e4eafb,#25305a)}.mus .w[data-g=f]{--gk:#7b3fa8;--gb:light-dark(#f0e3f3,#3b2650)}.mus .w[data-g=l]{--gk:#c0262d;--gb:light-dark(#fbe3e1,#4a2228)}.mus .w[data-g=t]{--gk:#16805a;--gb:light-dark(#dff1e8,#1d3d31)}
+.mus .w.g1::before{content:attr(data-gs) "⌒";position:absolute;top:-.6em;right:0;font:800 15px/1 Amiri,Tajawal,serif;color:var(--gk);white-space:nowrap}
+.mus .w.msel{outline:2.5px dashed var(--in);outline-offset:2px;background:light-dark(#ece6ff,#3a3157)}
+.mb.on{background:var(--in);color:#fff;border-color:var(--in)}
+.mbar{position:fixed;inset:auto 0 0 0;z-index:21;background:var(--paper);border-top:3px solid var(--in);box-shadow:0 -10px 30px -12px #0006;padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mbar .mt{display:grid;gap:2px}.mbar .mt small{color:var(--mute);font-size:13px}.mbar .mw2{font-family:Amiri,"Amiri Quran",serif;font-size:20px}
+.mbar .mbt{display:flex;flex-wrap:wrap;gap:6px}.mbar .mbt i{font-style:normal;font-size:20px}.mbar .mbt small{font-size:12px;color:var(--mute)}
+.mbar .r{border-color:#2f4fb0;color:#2f4fb0}.mbar .f{border-color:#7b3fa8;color:#7b3fa8}.mbar .l{border-color:#c0262d;color:#c0262d}.mbar .t{border-color:#16805a;color:#16805a}
+.mbar button:disabled{opacity:.4}
+.pop .gin{font-size:14px;background:var(--soft);border-radius:10px;padding:6px 8px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pop .gin span{font-weight:700;border-radius:12px;padding:0 8px;color:#fff}.pop .gin button{min-height:36px;font-size:14px;padding:2px 10px}
+.mus .stop{display:inline-block;font:700 13px/1.7 Amiri,Tajawal,serif;background:var(--cr);color:#fff;border-radius:14px;padding:0 10px;margin:0 6px;vertical-align:middle}
+.loading{font-family:Tajawal;color:var(--mute);font-size:16px}
+.side .card{margin:0 0 14px}
+.side h3{margin:0 0 10px;font-size:20px}
+.mrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--soft)}
+.mrow .sy{font-size:26px;font-weight:800;text-align:center;line-height:1}
+.mrow .nm{font-weight:800;font-size:18px}.mrow .nm small{font-weight:500;font-size:14px;color:var(--mute);margin-inline-start:6px}
+.mrow .ds{font-size:13px;color:var(--mute)}
+.stp{display:flex;align-items:center;border:1.5px solid var(--soft);border-radius:12px;overflow:hidden}
+.stp button{border:0;border-radius:0;min-width:44px;background:transparent;font-size:20px}
+.stp b{min-width:34px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--soft);border-radius:14px;padding:12px 6px;margin-top:12px;text-align:center}
+.sum span{display:block;font-size:13px;color:var(--mute)}
+.sum b{font-size:26px;font-variant-numeric:tabular-nums}.sum b small{font-size:13px;font-weight:500;color:var(--mute)}
+.side label{display:block;font-size:14px;color:var(--mute);margin-top:8px}
+.side input,.side textarea{width:100%;border:1.5px solid var(--soft);border-radius:12px;padding:10px;background:light-dark(#faf6ea,#1b1830);font-size:16px;margin-top:4px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:6px 8px;text-align:center}
+th{background:var(--soft);font-weight:800}
+.rk td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.jst{display:flex;gap:8px;flex-wrap:wrap}
+.jst span{padding:4px 12px;border-radius:20px;background:var(--soft);font-size:14px;font-weight:700}
+.jst span.ok{background:var(--ok);color:#fff}
+.scroll{overflow-x:auto}
+.welw{padding:12px max(3vw,12px) 0}
+.wel{max-width:1320px;margin:0 auto;display:flex;gap:12px;align-items:center;background:var(--paper);border:1.5px solid var(--soft);border-inline-start:6px solid #c9a24f;border-radius:14px;padding:10px 14px}
+.wel b{font-size:18px}.wel span{color:var(--mute);font-size:14px}
+.thx{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 22px;max-width:460px;text-align:center;animation:rise .5s ease-out}
+.thx .ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:34px;margin:0 auto 10px}
+.thx h3{margin:0 0 6px;font-size:24px}
+.rv{max-width:640px!important;max-height:88vh;overflow:auto}
+.rv h3{margin:0 0 4px}.rv table{margin:10px 0;font-size:15px}
+.rv .tt{font-size:28px;font-weight:800;text-align:center;margin:6px 0}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.rp{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px 12px;align-items:start;border:1.5px solid var(--soft);border-radius:14px;padding:14px}
+.rp .ri{width:48px;height:48px;border-radius:12px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:24px}
+.rp h3{margin:0;font-size:19px}.rp p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.rp button{grid-column:1/-1}
+#pdfbox{position:fixed;left:-14000px;top:0;pointer-events:none}
+.pg{width:794px;height:1123px;background:#fff;color:#1d1a2e;font:700 15px/1.6 Amiri,serif;padding:34px 40px 60px;position:relative;overflow:hidden;color-scheme:light}
+.pg.land{width:1123px;height:794px;padding:0}
+.pg .ph{display:flex;gap:14px;align-items:center;justify-content:center;border-bottom:3px double #c9a24f;padding-bottom:10px}
+.pg .pt{font-size:26px;color:#3b2a6b}.pg .ps{font-size:13px;color:#6b6478}
+.pg .pb{margin:14px auto 4px;width:max-content;background:linear-gradient(90deg,#3b2a6b,#b3263a);color:#fff;border-radius:12px;padding:4px 26px;font-size:22px}
+.pg .pd{text-align:center;color:#6b6478;font-size:14px;margin-bottom:6px}
+.pg .pf{position:absolute;bottom:18px;left:40px;right:40px;display:flex;justify-content:space-between;border-top:1px solid #d9cfae;padding-top:6px;font-size:12px;color:#6b6478}
+.pg table{border-collapse:collapse;width:100%;margin:6px 0}
+.pg th{background:#efe7cc;color:#1d1a2e;border:1px solid #b9ad8a;padding:4px 6px;font-size:13px}
+.pg td{border:1px solid #cfc4a2;padding:3px 6px;text-align:center;font-size:14px;color:#1d1a2e}
+.pg td.nm{text-align:right}
+.pg tr.tp td{background:#fbf3da}.pg tr.pn td{color:#8a8296}
+.pg small{font-size:11px;color:#6b6478}
+.pg h4{margin:10px 0 2px;color:#b3263a;font-size:17px}.pg h4 small{font-size:12px;margin-inline-start:6px}
+.pg .h3{margin:14px 0 4px;color:#3b2a6b;font-size:18px;border-inline-start:5px solid #b3263a;padding-inline-start:8px}
+.pg .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.pg .pfl{display:inline-block;color:#fff;border-radius:3px 9px 9px 3px;padding:0 8px;font-size:11px;line-height:1.7}
+.pg .pN{background:#0f6b5c}.pg .pU{background:#3b2a6b}
+.pg .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.pg .kp div{background:#faf6ea;border:1px solid #e3d8b6;border-radius:12px;padding:8px;text-align:center}
+.pg .kp b{display:block;font-size:28px;color:#b3263a;line-height:1.3}.pg .kp span{font-size:12px;color:#6b6478}
+.pg .br{position:relative;height:20px;background:#f1ead4;border-radius:5px}.pg .br i{position:absolute;inset:0 0 0 auto;background:linear-gradient(90deg,#3b2a6b,#b3263a);border-radius:5px}.pg .br b{position:relative;color:#fff;font-size:12px;line-height:20px;padding:0 6px}
+.pg .tx{font-size:14px;margin:4px 0}
+.pg .hb{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;margin:5px 0}.pg .hb div{height:16px;background:#f1ead4;border-radius:5px;overflow:hidden}.pg .hb i{display:block;height:100%;margin-inline-start:0}
+.pg .kr{background:#2f4fb0}.pg .kf{background:#7b3fa8}.pg .kl{background:#c0262d}.pg .kt{background:#16805a}
+.pg .sg{display:flex;justify-content:space-around;margin-top:22px;text-align:center}.pg .sg div{display:flex;flex-direction:column;min-width:180px}.pg .sg .sl{border-bottom:1.5px dotted #6b6478;height:30px;margin-bottom:4px}.pg .sg span{font-size:12px;color:#6b6478}
+.pg .sb2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.pg .sb2 div{border:1px solid #e3d8b6;border-radius:10px;padding:5px 8px;background:#faf6ea}.pg .sb2 span{display:block;font-size:11px;color:#6b6478}.pg .sb2 .big{color:#b3263a;font-size:20px}
+.pg .mw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg td.qc{white-space:nowrap;font-size:13px}.pg .card1 .sg{margin-top:12px}.pg .mj{border:1px solid #e3d8b6;border-radius:10px;padding:5px 10px}.pg .mj h5{margin:0;color:#b3263a;font-size:15px}.pg .mj div{font-size:13px}.pg .mj span{display:inline-block;background:#faf6ea;border-radius:6px;padding:0 5px;margin:1px 2px}.pg .nt{color:#3b2a6b}
+.pg .lg{text-align:center;font-size:12px;color:#6b6478;margin:6px 0 0}
+.pg .cert{position:absolute;inset:22px;border:10px solid #3b2a6b;outline:3px solid #c9a24f;outline-offset:-20px;background:radial-gradient(circle at 50% 40%,#fffdf6,#f7efd8);display:grid;place-items:center;text-align:center}
+.pg .cert.gold{border-color:#8e1c33}
+.pg .cert::before,.pg .cert::after{content:"";position:absolute;width:120px;height:120px;border:3px solid #c9a24f;border-radius:50%;top:-60px;right:-60px}
+.pg .cert::after{top:auto;right:auto;bottom:-60px;left:-60px}
+.pg .ci{padding:20px 80px}.pg .c1{font-size:22px;color:#3b2a6b;margin-top:2px}
+.pg .ct{font-size:54px;line-height:1.3;color:#b3263a;margin:2px 0 6px}
+.pg .cx{font-size:20px;margin:2px 0}.pg .cx b{color:#3b2a6b}
+.pg .cn{font-size:42px;color:#1d1a2e;border-bottom:2px solid #c9a24f;display:inline-block;padding:0 40px;margin:4px 0 6px;line-height:1.5}
+.pg .ch{font-size:20px;color:#8a6a1c;margin-top:8px}.pg .cd{font-size:14px;color:#6b6478;margin-top:6px}
+.pg .cert .sg{margin-top:12px}
+</style>
+<div id="wel" class="welw hide"></div>
+<main class="wrap hide" id="appV"></main>
+
+<style>
+.pop{position:absolute;z-index:20;background:var(--paper);border:1.5px solid var(--soft);border-radius:16px;box-shadow:0 14px 40px -12px #0007;padding:10px;width:min(440px,calc(100vw - 16px))}
+.pop .ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.pop .pw{font-family:Amiri,"Amiri Quran",serif;font-weight:700;font-size:26px;line-height:1.6}
+.pop .pq{font-size:13px;color:var(--mute)}
+.pop .cur{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.pop .cur span{font-size:13px;font-weight:700;border-radius:12px;padding:1px 8px;color:#fff}
+.pop .bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pop .bt button{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;text-align:start;gap:4px;padding:6px 10px;border-width:2px;line-height:1.25}
+.pop .bt button i{font-style:normal;font-size:24px;font-weight:800;text-align:center}
+.pop .bt button b{font-size:17px}.pop .bt button small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.pop .r{border-color:#2f4fb0;color:#2f4fb0}.pop .f{border-color:#7b3fa8;color:#7b3fa8}.pop .l{border-color:#c0262d;color:#c0262d}.pop .t{border-color:#16805a;color:#16805a}
+.pop .ft{display:flex;gap:6px;margin-top:6px}.pop .ft button{flex:1;font-size:15px}
+.cR{background:#2f4fb0}.cF{background:#7b3fa8}.cL{background:#c0262d}.cT{background:#16805a}
+.call{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#16132ae6;color:#fff;text-align:center;padding:20px}
+.call .in{animation:rise .6s ease-out}
+.call .k{font-size:18px;opacity:.8}.call .n{font-size:clamp(30px,7vw,52px);font-weight:800;line-height:1.15;margin:10px 0}
+.call .m{font-size:18px}
+@keyframes rise{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.dlg{position:fixed;inset:0;z-index:40;background:#0008;display:grid;place-items:center;padding:16px}
+.dlg>div{background:var(--paper);border-radius:16px;padding:18px;max-width:420px;width:100%}
+@media(max-width:600px){.stu{grid-template-columns:minmax(0,1fr) 96px}.score{height:96px}.score b{font-size:22px}table{font-size:14px}th,td{padding:4px}}
+</style>
+<div id="pop" class="pop hide" role="dialog" aria-label="mark"></div><div id="mbar" class="mbar hide" role="region"></div>
+<div id="call" class="call hide"></div>
+<div id="dlg" class="dlg hide"></div>
+<div id="pdfbox" aria-hidden="true"></div>
+
+<script>
+{
+/* ---------- data ---------- */
+const JUDGES=[
+ {id:'yahya',ar:'الدكتور يحيى',en:'Dr. Yahya',head:true,pin:'2026'},
+ {id:'abdiaziz',ar:'الأستاذ عبد العزيز',en:'Ust. Abdiaziz',pin:'2026'},
+ {id:'mohamed',ar:'الأستاذ محمد',en:'Ust. Mohamed',pin:'2026'}];
+const CENTERS={N:{ar:'مركز ذا النورين لتحفيظ القرآن الكريم',en:'Dhan-Nurayn Quran Memorisation Centre'},U:{ar:'مركز نور الأمة لتحفيظ القرآن الكريم',en:'Nur al-Umma Quran Memorisation Centre'}};
+const CATS={
+ c1:{ar:'جزء عم',en:'1 Juz (Amma)',g:[30],nq:2,from:{ar:'من سورة النبأ إلى سورة الناس',en:'An-Naba to An-Nas'}},
+ c15:{ar:'جزء ونصف',en:'1½ Juz',g:['29b',30],nq:3,from:{ar:'من سورة الجن إلى سورة الناس',en:'Al-Jinn to An-Nas'}},
+ c2:{ar:'جزآن',en:'2 Juz',g:[29,30],nq:3,from:{ar:'من سورة الملك إلى سورة الناس',en:'Al-Mulk to An-Nas'}},
+ c3:{ar:'ثلاثة أجزاء',en:'3 Juz',g:[28,29,30],nq:3,from:{ar:'من سورة المجادلة إلى سورة الناس',en:'Al-Mujadila to An-Nas'}},
+ c4:{ar:'أربعة أجزاء',en:'4 Juz',g:[27,28,29,30],nq:3,from:{ar:'من الذاريات (٣١) إلى سورة الناس',en:'Adh-Dhariyat 31 to An-Nas'}},
+ c5:{ar:'خمسة أجزاء',en:'5 Juz',g:[26,27,28,29,30],nq:3,from:{ar:'من سورة الأحقاف إلى سورة الناس',en:'Al-Ahqaf to An-Nas'}}};
+const CAT_ORDER=['c1','c15','c2','c3','c4','c5'];
+const RAW={N:{c5:['عبد الحكيم جمعالي عبد محسن','أميمة عبد العزيز نور'],c4:['أسرى نور عبده علي','منازة جمعالي عبد حسن'],c3:['عبد الرحمن جمعالي عبد حسن','شمس الدين محمد عبد الله'],c2:['إبراهيم نور عبده علي','ماهر عبد العزيز شيخ نور'],c15:['إحسان آدم شيخ علي','سهام ليبان محمد'],c1:['أحمد جمعالي علي حسن','مريم ليبان محمد']},
+ U:{c5:['عبد الولي بشير علي','آمنة عبد الولي عبد الحكيم'],c4:['محمد إبراهيم حسن','صابرين ليبان سعيد'],c3:['عبد الخبير حسن علي','عبد الرحمن إبراهيم حسن'],c2:['إلياس بشير علي','صابرين ليبان سعيد'],c15:['خضر إسماعيل عبد الله','محمد عبد الولي عبد الحكيم'],c1:['سليمان ليبان سعيد','ديقة عبده مهد']}};
+const STU=[];for(const m of ['N','U'])for(const c of ['c5','c4','c3','c2','c15','c1'])RAW[m][c].forEach(n=>STU.push({id:m+(STU.filter(s=>s.m===m).length+1),m,c,n}));
+const STUM=Object.fromEntries(STU.map(s=>[s.id,s]));
+const BANK_RAW={
+30:`80:1|استفتح سورة عبس;96:1|استفتح سورة العلق;98:1|استفتح سورة البينة;88:17|أفلا ينظرون إلى الإبل كيف خلقت;78:21|إن جهنم كانت مرصادا;80:33|فإذا جاءت الصاخة;84:16|فلا أقسم بالشفق;91:11|كذبت ثمود بطغواها;89:21|كلا إذا دكت الأرض دكا دكا;83:7|كلا إن كتاب الفجار لفي سجين;85:17|هل أتاك حديث الجنود;79:15|هل أتاك حديث موسى;84:1|استفتح سورة الانشقاق;82:1|استفتح سورة الانفطار;90:1|استفتح سورة البلد`,
+29:`68:35|أفنجعل المسلمين كالمجرمين;73:18|السماء منفطر به كان وعده مفعولا;70:19|إن الإنسان خلق هلوعا;67:12|إن الذين يخشون ربهم بالغيب لهم مغفرة وأجر كبير;76:23|إنا نحن نزلنا عليك القرآن تنزيلا;69:33|إنه كان لا يؤمن بالله العظيم;68:16|سنسمه على الخرطوم;69:13|فإذا نفخ في الصور نفخة واحدة;74:49|فما لهم عن التذكرة معرضين;72:20|قل إنما أدعو ربي ولا أشرك به أحدا;67:24|قل هو الذي ذرأكم في الأرض وإليه تحشرون;74:38|كل نفس بما كسبت رهينة;72:8|وأنا لمسنا السماء فوجدناها ملئت حرسا شديدا وشهبا;67:5|ولقد زينا السماء الدنيا بمصابيح;71:11|يرسل السماء عليكم مدرارا`,
+28:`58:5|إن الذين يحادون الله ورسوله كبتوا;60:7|عسى الله أن يجعل بينكم وبين الذين عاديتم منهم مودة;64:8|فآمنوا بالله ورسوله والنور الذي أنزلنا;59:13|لأنتم أشد رهبة في صدورهم من الله;59:5|ما قطعتم من لينة أو تركتموها قائمة على أصولها;62:5|مثل الذين حملوا التوراة ثم لم يحملوها;63:4|وإذا رأيتهم تعجبك أجسامهم;65:8|وكأين من قرية عتت عن أمر ربها ورسله;58:11|يا أيها الذين آمنوا إذا قيل لكم تفسحوا في المجالس;60:12|يا أيها النبي إذا جاءك المؤمنات يبايعنك;66:1|استفتح سورة التحريم;65:1|استفتح سورة الطلاق;58:1|استفتح سورة المجادلة;60:1|استفتح سورة الممتحنة;61:7|ومن أظلم ممن افترى على الله الكذب وهو يدعى إلى الإسلام`,
+27:`51:38|وفي موسى إذ أرسلناه إلى فرعون بسلطان مبين;52:29|فذكر فما أنت بنعمة ربك بكاهن ولا مجنون;54:7|خشعا أبصارهم يخرجون من الأجداث;55:62|ومن دونهما جنتان;57:1|استفتح سورة الحديد;51:55|وذكر فإن الذكرى تنفع المؤمنين;52:45|فذرهم حتى يلاقوا يومهم الذي فيه يصعقون;54:28|ونبئهم أن الماء قسمة بينهم;56:62|ولقد علمتم النشأة الأولى فلولا تذكرون;57:16|ألم يأن للذين آمنوا أن تخشع قلوبهم لذكر الله;52:1|استفتح سورة الطور;53:27|إن الذين لا يؤمنون بالآخرة ليسمون الملائكة تسمية الأنثى;55:37|فإذا انشقت السماء فكانت وردة كالدهان;56:1|استفتح سورة الواقعة;57:7|آمنوا بالله ورسوله وأنفقوا مما جعلكم مستخلفين فيه`,
+26:`50:15|أفعيينا بالخلق الأول;47:14|أفمن كان على بينة من ربه كمن زين له سوء عمله;46:13|إن الذين قالوا ربنا الله ثم استقاموا;47:34|إن الذين كفروا وصدوا عن سبيل الله ثم ماتوا وهم كفار;49:10|إنما المؤمنون إخوة;48:15|سيقول المخلفون إذا انطلقتم إلى مغانم;48:29|محمد رسول الله;46:21|واذكر أخا عاد إذ أنذر قومه بالأحقاف;50:31|وأزلفت الجنة للمتقين غير بعيد;48:24|وهو الذي كف أيديهم عنكم;47:7|يا أيها الذين آمنوا إن تنصروا الله ينصركم;49:1|استفتح سورة الحجرات;47:19|فاعلم أنه لا إله إلا الله واستغفر لذنبك;48:7|ولله جنود السماوات والأرض وكان الله عزيزا حكيما`};
+const BANK={};for(const j in BANK_RAW)BANK[j]=BANK_RAW[j].split(';').map(x=>{const[k,p]=x.split('|');return{k,p,j:+j}});
+BANK['29b']=BANK[29].filter(q=>+q.k.split(':')[0]>=72);
+const DEF_SET={d:{r:0.5,f:2,l:3,t:0.5},lines:{c1:8,c15:7,c2:7,c3:7,c4:10,c5:10},mode:'cat'};
+const LINE=40;
+
+/* ---------- i18n ---------- */
+const TX={
+ ar:{reports:'التقارير والشهادات',dash:'لوحة المعلومات',roster:'قائمة المتسابقين',app:'حَكَم',title:'مسابقة القرآن الكريم بين المراكز',login:'دخول لجنة التحكيم',enter:'دخول',pinBad:'الرمز غير صحيح',pick:'اختر اسمك أولاً',head:'رئيس لجنة التحكيم',judge:'عضو لجنة التحكيم',out:'خروج',stage:'المنصة',order:'ترتيب الاستدعاء',results:'النتائج والترتيب',settings:'الإعدادات',shared:'متزامن بين المحكّمين',local:'هذا الجهاز فقط',conn:'جارٍ الاتصال…',sheet:'ورقة التحكيم',name:'الاسم',markaz:'المركز',cat:'الفئة',range:'المقرر',turn:'الترتيب',q:'السؤال',qs:'الأسئلة',hifz:'الحفظ',taj:'أحكام التجويد',ada:'الأداء',notes:'الملاحظات',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'الخصم',total:'المجموع',tajAdj:'خصم تجويد إضافي',submit:'اعتماد الدرجة وإرسالها',edit:'تعديل الدرجة',sent:'تم الإرسال',waitJ:'في انتظار المحكّمين',undo:'تراجع',clear:'مسح الكلمة',close:'إغلاق',lines:'أسطر',tapHint:'اضغط على الكلمة في المصحف لتسجيل الخطأ؛ يُخصم تلقائيًا.',loadTxt:'جارٍ تحميل نص المصحف…',loadErr:'تعذّر تحميل نص المصحف. تحقّق من الاتصال.',retry:'إعادة المحاولة',stop:'حدّ السؤال',waitStart:'في انتظار رئيس لجنة التحكيم لبدء المسابقة',draw:'إجراء القرعة وبدء المسابقة',modeCat:'حسب الفئات (من جزء عم صعودًا) مع ترتيب عشوائي داخل كل فئة',modeAll:'ترتيب عشوائي كامل لجميع المتسابقين',next:'استدعاء المتسابق التالي',nowCalling:'يُستدعى الآن إلى المنصة',calling:'يُستدعى المتسابق التالي خلال',done:'انتهت المسابقة — راجع النتائج',status:{w:'في الانتظار',s:'على المنصة',d:'انتهى'},avg:'المتوسط',rank:'الرتبة',copy:'نسخ التقرير',copied:'تم النسخ',reset:'إعادة تعيين المسابقة',resetQ:'سيُحذف الترتيب والأسئلة وجميع الدرجات. هل أنت متأكد؟',yes:'نعم، إعادة تعيين',no:'إلغاء',dedT:'قيمة الخصم لكل خطأ',linesT:'طول السؤال (أسطر) لكل فئة',save:'حفظ',saved:'تم الحفظ',centerAvg:'متوسط المراكز',none:'لا توجد نتائج بعد',up:'التالي',of:'من',sample:'',judges:'المحكّمون',perQ:'درجة الحفظ لكل سؤال',report:'تقرير المتسابق',approx:'≈ طول السؤال تقديري بحسب أسطر مصحف المدينة',onlyHead:'التحكم بالاستدعاء لرئيس اللجنة',demoStart:'بدء تجربة (عرض توضيحي)',demoOn:'وضع تجريبي — الدرجات هنا للتجربة فقط',demoDel:'حذف التجربة والبدء من جديد',hi:'أهلًا وسهلًا',hiMsg:'بارك الله فيكم وفي جهودكم في خدمة كتاب الله، ونسأل الله لكم التوفيق والسداد في التحكيم.',thx:'جزاكم الله خيرًا',thxMsg:'تم إرسال ورقة تحكيم {s} إلى رئيس لجنة التحكيم {h}. شكر الله لكم أمانتكم ودقتكم.',thxHead:'تم اعتماد ورقة تحكيم {s}. شكر الله لكم أمانتكم ودقتكم.',rev:'مراجعة ورقة التحكيم قبل الإرسال',revNote:'راجع الدرجات جيدًا؛ بعد التأكيد تُرسل الورقة إلى رئيس لجنة التحكيم.',cfm:'تأكيد وإرسال',back:'رجوع للتعديل',qc:'تعليق السؤال',restartAll:'إعادة تشغيل المسابقة (حذف الكل)',totalStu:'إجمالي المتسابقين',completed:'أكملوا',callNow:'استدعاء إلى المنصة الآن',retest:'إعادة الاختبار (حذف الدرجات)',retestQ:'ستُحذف درجات هذا المتسابق من جميع المحكّمين ويُستدعى من جديد بأسئلة جديدة. متابعة؟',short:{N:'ذا النورين',U:'نور الأمة'}},
+ en:{reports:'Reports & certificates',dash:'Dashboard',roster:'Contestants list',app:'Hakam',title:'Inter-Centre Quran Competition',login:'Judges sign in',enter:'Enter',pinBad:'Wrong PIN',pick:'Choose your name first',head:'Head judge',judge:'Judge',out:'Sign out',stage:'Stage',order:'Call order',results:'Results & ranking',settings:'Settings',shared:'Synced between judges',local:'This device only',conn:'Connecting…',sheet:'Judging sheet',name:'Name',markaz:'Centre',cat:'Category',range:'Portion',turn:'Turn',q:'Q',qs:'Questions',hifz:'Memorisation',taj:'Tajweed',ada:'Performance',notes:'Notes',r:'رجوع',f:'فتح',l:'لحن جلي',t:'تجويد',ded:'Deduction',total:'Total',tajAdj:'Extra tajweed deduction',submit:'Confirm & send score',edit:'Edit score',sent:'Sent',waitJ:'Waiting for judges',undo:'Undo',clear:'Clear word',close:'Close',lines:'lines',tapHint:'Tap a word in the Mushaf to record a mistake; marks deduct automatically.',loadTxt:'Loading Mushaf text…',loadErr:'Could not load the Mushaf text. Check the connection.',retry:'Retry',stop:'End of question',waitStart:'Waiting for the head judge to start',draw:'Draw the order & start',modeCat:'By category (Juz Amma upward), random within each',modeAll:'Fully random order for everyone',next:'Call next contestant',nowCalling:'Now called to the stage',calling:'Calling the next contestant in',done:'Competition finished — see results',status:{w:'Waiting',s:'On stage',d:'Done'},avg:'Average',rank:'Rank',copy:'Copy report',copied:'Copied',reset:'Reset competition',resetQ:'The order, questions and all scores will be deleted. Are you sure?',yes:'Yes, reset',no:'Cancel',dedT:'Deduction per mistake',linesT:'Question length (lines) per category',save:'Save',saved:'Saved',centerAvg:'Centre averages',none:'No results yet',up:'Next up',of:'of',judges:'Judges',perQ:'Memorisation marks per question',report:'Contestant report',approx:'≈ length estimated from Madinah Mushaf lines',onlyHead:'Calling is controlled by the head judge',demoStart:'Start a demo (practice)',demoOn:'Demo mode — scores here are for practice only',demoDel:'Delete demo & start fresh',hi:'Welcome',hiMsg:'May Allah bless your efforts in serving His Book and grant you accuracy in judging.',thx:'Jazakum Allahu khayran',thxMsg:'The judging sheet for {s} has been sent to the head judge, {h}. Thank you for your care and trustworthiness.',thxHead:'The judging sheet for {s} is confirmed. Thank you for your care and trustworthiness.',rev:'Review the judging sheet before sending',revNote:'Check the scores carefully; once confirmed, the sheet goes to the head judge.',cfm:'Confirm & send',back:'Back to edit',qc:'Question comment',restartAll:'Restart competition (delete all)',totalStu:'Total contestants',completed:'completed',callNow:'Call to the stage now',retest:'Restart test (delete scores)',retestQ:'This contestant’s scores from all judges will be deleted and they will be called again with new questions. Continue?',short:{N:'Dhan-Nurayn',U:'Nur al-Umma'}}};
+let lang='ar';try{lang=localStorage.getItem('hk_lang')||'ar'}catch(e){}
+const t=k=>TX[lang][k]??k;
+const L=o=>o[lang]||o.ar;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>{const v=Math.round(n*100)/100;return lang==='ar'?v.toLocaleString('ar-EG'):String(v)};
+const arN=n=>Number(n).toLocaleString('ar-EG');
+const $=id=>document.getElementById(id);
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const kpos=k=>{const[s,a]=k.split(':').map(Number);return s*1000+a};
+
+/* ---------- store: shared db, or this device ---------- */
+const S={state:null,marks:{}};let loaded=false,db=null,store='conn',me=null,view='stage',qTab=0,lastCur=null,advancing=null,stageKey='',sel=null;
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let wq=Promise.resolve();const queue=f=>(wq=wq.then(f).catch(e=>console.warn(e)));
+function saveState(st){S.state=st;afterData();if(db)queue(()=>db.doc('comp/state').set(st));else lsSet('hk_state',st)}
+const timers={};
+function saveMark(m,now){S.marks[m.id]=m;lsSet('hk_draft_'+m.id,m);if(!db){lsSet('hk_marks',S.marks);afterData();return}
+ clearTimeout(timers[m.id]);const go=()=>queue(()=>db.doc('marks/'+m.id).set(m));if(now){go();afterData()}else timers[m.id]=setTimeout(go,1500)}
+function useLocal(){store='local';loaded=true;S.state=lsGet('hk_state',null);S.marks=lsGet('hk_marks',{});afterData()}
+addEventListener('storage',e=>{if(store==='local'&&(e.key==='hk_state'||e.key==='hk_marks')){S.state=lsGet('hk_state',null);S.marks=lsGet('hk_marks',{});afterData()}});
+const FBC={apiKey:"AIzaSyAcsnW79_N6YZ06Oe56lF-RTy9cB7Pwb88",authDomain:"hakam-musabaqa.firebaseapp.com",projectId:"hakam-musabaqa",storageBucket:"hakam-musabaqa.firebasestorage.app",messagingSenderId:"525987761121",appId:"1:525987761121:web:592fbf16edd7c7c77720a0"};
+const FBV='https://www.gstatic.com/firebasejs/10.12.5/';
+let fbAuth=null,fsx=null;
+function wrapFs(f){const clean=d=>JSON.parse(JSON.stringify(d));
+ const wd=r=>({id:r.id,path:r.path,set:d=>r.set(clean(d)),update:d=>r.update(clean(d)),get:()=>r.get(),delete:()=>r.delete(),onSnapshot:(n,e)=>r.onSnapshot(n,e),
+  acquire:async()=>{try{const ok=await f.runTransaction(async tx=>{const x=await tx.get(r);if(x.exists&&Date.now()-(x.data().t||0)<20000)return false;tx.set(r,{t:Date.now()});return true});return{acquired:ok}}catch(e){return{acquired:false}}}});
+ return{doc:p=>wd(f.doc(p)),collection:p=>f.collection(p)}}
+const startStore=async()=>{
+ try{await loadJS(FBV+'firebase-app-compat.js');await loadJS(FBV+'firebase-auth-compat.js');await loadJS(FBV+'firebase-firestore-compat.js')}catch(e){useLocal();return}
+ firebase.initializeApp(FBC);fbAuth=firebase.auth();fsx=firebase.firestore();
+ fbAuth.onAuthStateChanged(u=>{if(u){if(!db)connectDb()}else{db=null;store='conn';if(me){me=null;try{localStorage.removeItem('hk_me')}catch(_){}renderChrome()}renderSync()}})};
+function connectDb(){db=wrapFs(fsx);store='shared';const to=setTimeout(()=>{if(!S.state)renderSync('!')},10000);
+ db.doc('comp/state').onSnapshot(s=>{clearTimeout(to);loaded=true;S.state=s.exists?s.data():null;afterData()},e=>{console.warn(e);renderSync('!')});
+ db.collection('marks').onSnapshot(q=>{for(const d of q.docs){const v=d.data();if(me&&v.j===me.id&&S.marks[v.id])continue;S.marks[v.id]=v}
+  for(const c of q.docChanges())if(c.type==='removed')delete S.marks[c.doc.id];afterData()},()=>{});
+ afterData()};
+
+/* ---------- scoring ---------- */
+const st=()=>S.state;
+const sett=()=>JSON.parse(JSON.stringify({...DEF_SET,...(st()?.settings||{})}));
+const mid=(j,sid)=>j+'-'+sid;
+function countQ(w,x,g){const c={r:0,f:0,l:0,t:0};for(const o of g||[])if(c[o.k]!=null)c[o.k]++;for(const v of Object.values(w||{}))for(const ch of v)if(c[ch]!=null)c[ch]++;for(const k in c)c[k]+=Math.max(0,+(x?.[k])||0);return c}
+function judgeScore(m,sid){const qs=st()?.q?.[sid]||[];const d=sett().d;const per=qs.length?80/qs.length:0;let hifz=0,tc=0;const rows=qs.map((q,i)=>{const c=countQ(m?.q?.[i],m?.qx?.[i],m?.gr?.[i]);const ded=c.r*d.r+c.f*d.f+c.l*d.l;const sc=Math.max(0,per-ded);hifz+=sc;tc+=c.t;return{c,ded,sc}});
+ const taj=Math.max(0,15-tc*d.t-(+m?.tajAdj||0));const ada=Math.min(5,Math.max(0,m?.ada==null||m.ada===''?5:+m.ada));return{rows,hifz,taj,ada,tc,total:hifz+taj+ada,per}}
+function subs(sid){return JUDGES.map(j=>S.marks[mid(j.id,sid)]).filter(m=>m&&m.submitted)}
+function avgOf(sid){const ss=subs(sid);if(!ss.length)return null;const sc=ss.map(m=>judgeScore(m,sid));const a=k=>sc.reduce((x,y)=>x+y[k],0)/sc.length;return{total:a('total'),hifz:a('hifz'),taj:a('taj'),ada:a('ada'),n:ss.length}}
+function statusOf(sid){const s=st();if(!s?.order)return 'w';const i=s.order.indexOf(sid);if(i<s.cur||(i===s.cur&&s.phase==='done'))return 'd';if(i===s.cur&&s.phase==='live')return 's';return 'w'}
+
+/* ---------- question draw ---------- */
+function genQs(sid,s){const stu=STUM[sid],c=CATS[stu.c],used=new Set();
+ for(const o of s.order)if(STUM[o].c===stu.c&&s.q[o])s.q[o].forEach(q=>used.add(q.k));
+ const groups=shuffle(c.g.slice()),picks=[];
+ for(let i=0;i<c.nq;i++){const g=groups[i%groups.length];let pool=BANK[g].filter(q=>!used.has(q.k)&&!picks.some(p=>p.k===q.k));if(!pool.length)pool=BANK[g].filter(q=>!picks.some(p=>p.k===q.k));const q=pool[rnd(pool.length)];picks.push({k:q.k,p:q.p,j:q.j})}
+ const ln=(s.settings||DEF_SET).lines[stu.c];return picks.sort((a,b)=>kpos(a.k)-kpos(b.k)).map(q=>({...q,l:ln}))}
+function startComp(mode,demo){const settings={...sett(),mode};let order;
+ if(mode==='all')order=shuffle(STU.map(s=>s.id));else order=CAT_ORDER.flatMap(c=>shuffle(STU.filter(s=>s.c===c).map(s=>s.id)));
+ const s={order,cur:0,phase:'live',q:{},settings,started:Date.now(),demo:!!demo,callId:Math.random().toString(36).slice(2)};s.q[order[0]]=genQs(order[0],s);saveState(s)}
+async function tryAdvance(sid,cid){if(db){try{const r=await db.doc('locks/'+(cid||sid)).acquire({holder:me.id+'-'+Math.random().toString(36).slice(2),ttlMs:20000});if(!r.acquired)return}catch(e){}}const s=st();if(s&&s.phase==='live'&&s.order[s.cur]===sid&&(s.callId||sid)===(cid||sid))callNext()}
+function callNext(){const s=JSON.parse(JSON.stringify(st()));const i=s.cur+1;if(i>=s.order.length){s.phase='done';s.cur=s.order.length-1}else{s.cur=i;s.q[s.order[i]]=genQs(s.order[i],s)}s.callId=Math.random().toString(36).slice(2);saveState(s)}
+
+/* ---------- Mushaf text (quran-json, Tanzil Uthmani) ---------- */
+const SUR={};const loadSurah=n=>SUR[n]||(SUR[n]=import(`https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${n}.json/+esm`).then(m=>m.default).catch(e=>{delete SUR[n];throw e}));
+const letters=w=>(w.match(/[ء-غف-يٱ]/g)||[]).length;
+const PAS={};
+async function passage(k){if(PAS[k])return PAS[k];let[s,a]=k.split(':').map(Number);let acc=0;const out=[],ends=[],names={};
+ const bas=(await loadSurah(1)).verses[0].text;
+ for(;;){const sur=await loadSurah(s);names[s]=sur.name;
+  if(a===1||!out.length){out.push({h:sur.name,s});if(a===1){if(s!==9&&s!==1)out.push({b:bas});if(ends.length)acc+=LINE*2}}
+  for(let i=a;i<=sur.verses.length;i++){for(const w of sur.verses[i-1].text.split(' ')){out.push({w,s,a:i});acc+=letters(w)}out.push({n:i,s});acc+=2;ends.push({i:out.length-1,acc,s,a:i});
+   if(acc>=LINE*26)return PAS[k]={out,ends,names}}
+  s++;a=1;if(s>114)return PAS[k]={out,ends,names}}}
+
+/* ---------- render ---------- */
+function renderSync(x){$('sync').textContent=x==='!'?t('conn'):store==='shared'?'● '+t('shared'):store==='local'?'○ '+t('local'):t('conn')}
+function renderChrome(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'English':'العربية';$('appName').textContent=t('app');
+ $('lgTitle').textContent=t('title');$('lgSub').textContent=lang==='ar'?'بوابة لجنة التحكيم':'Judges portal';$('lgH').textContent=lang==='ar'?'تسجيل الدخول':'Sign in';$('lgHint').textContent=lang==='ar'?'اختر اسمك، ثم أدخل كلمة المرور.':'Choose your name, then enter the password.';$('lgPw').textContent=lang==='ar'?'كلمة المرور':'Password';$('langBtn2').textContent=lang==='ar'?'English':'العربية';$('lgBr').textContent=lang==='ar'?'نظام تحكيم المسابقات القرآنية':'Quran competition judging system';$('pinGo').textContent=t('enter');document.documentElement.style.setProperty('--dir',lang==='ar'?'rtl':'ltr');renderSync();
+ $('who').innerHTML=me?`<b>${esc(L(me))}</b> · ${esc(me.head?t('head'):t('judge'))}`:'';$('outBtn').textContent=t('out');$('outBtn').classList.toggle('hide',!me);
+ $('loginV').classList.toggle('hide',!!me);$('appV').classList.toggle('hide',!me);$('tabs').classList.add('hide');document.body.classList.toggle('in',!!me);$('side').classList.toggle('hide',!me);$('menuBtn').classList.toggle('hide',!me);if(me)renderSide();renderWel();
+ const tabs=['dash','stage','roster','order','results','reports'].concat(me?['settings']:[]);$('tabs').innerHTML=tabs.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('');
+ $('jcards').innerHTML=JUDGES.map(j=>`<button class="jt ${pickJ===j.id?'on':''}" data-j="${j.id}" role="tab" aria-selected="${pickJ===j.id}">${esc(L(j))}<small>${esc(j.head?t('head'):t('judge'))}</small></button>`).join('')}
+let pickJ=JUDGES[0].id;
+function afterData(){renderSync();if(me)renderSide();
+ const s=st();if(s?.phase==='live'){const sid=s.order[s.cur];if(lastCur!==null&&lastCur!==sid)showCall(sid);lastCur=sid;
+  const cid=s.callId||sid;if(me&&subs(sid).length===JUDGES.length&&advancing!==cid){advancing=cid;countdown(sid,cid)}}else lastCur=s?.order?.[s?.cur]??null;
+ if(me)renderMain()}
+function showCall(sid){const u=STUM[sid];$('call').innerHTML=`<div class="in"><div class="k">${esc(t('nowCalling'))}</div><div class="n">${esc(u.n)}</div><div class="m">${esc(L(CENTERS[u.m]))} · ${esc(L(CATS[u.c]))}</div></div>`;$('call').classList.remove('hide');qTab=0;setTimeout(()=>$('call').classList.add('hide'),2600)}
+function countdown(sid,cid){let n=3;const tick=()=>{const s=st();if(!s||s.order[s.cur]!==sid||s.phase!=='live'){return}const el=$('cd');if(el)el.textContent=`${t('calling')} ${lang==='ar'?arN(n):n}…`;if(n--<=0){tryAdvance(sid,cid);return}setTimeout(tick,1000)};tick()}
+
+function renderMain(){const v=$('appV');if(view==='stage')return renderStage(v);stageKey='';if(view==='order')return renderOrder(v);if(view==='roster')return renderRoster(v);if(view==='dash')return renderDash(v);if(view==='reports')return renderReports(v);if(view==='results')return renderResults(v);if(view==='settings')return renderSettings(v)}
+
+function myMark(sid){const id=mid(me.id,sid);return S.marks[id]||lsGet('hk_draft_'+id,null)||{id,j:me.id,sid,q:[],ada:5,tajAdj:0,notes:'',submitted:false}}
+
+
+function dashHTML(s,live){const N=n=>lang==='ar'?arN(n):n,done=STU.filter(x=>statusOf(x.id)==='d').length,ar=lang==='ar';
+ const ctl=!s?.order?`<div class="dctl"><div><b>${esc(t('draw'))}</b><label class="row"><input type="radio" name="md" value="cat" checked> ${esc(t('modeCat'))}</label><label class="row"><input type="radio" name="md" value="all"> ${esc(t('modeAll'))}</label></div><div class="row"><button class="pri" id="drawBtn">${esc(t('draw'))}</button><button id="demoBtn">${esc(t('demoStart'))}</button></div></div>`
+  :`<div class="dctl"><div><b>${esc(t('done'))}</b></div><div class="row"><button class="pri" data-v="results">${t('results')}</button><button data-v="reports">${ar?'التقارير والشهادات':'Reports & certificates'}</button></div></div>`;
+ return `<div class="dash"><div class="dhero"><div class="dseal"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#c9a24f" stroke-width="1.5"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#c9a24f" stroke-width="1.6"/></svg></div>
+ <div><div class="dk">${ar?'لوحة التحكيم':'Judging dashboard'}</div><h1>${esc(t('title'))}</h1><p>${esc(L(CENTERS.N))} · ${esc(L(CENTERS.U))}</p></div>
+ <div class="dtot"><b>${N(STU.length)}</b><span>${esc(t('totalStu'))}</span>${s?.order?`<small>${N(done)} ${esc(t('completed'))}</small>`:''}</div></div>
+ <div class="dcats">${CAT_ORDER.map(c=>{const l=STU.filter(x=>x.c===c),dn=l.filter(x=>statusOf(x.id)==='d').length;return `<div class="dc"><div class="dn">${N(l.length)}</div><div class="dl"><b>${esc(L(CATS[c]))}</b><span>${esc(L(CATS[c].from))}</span><span class="dm">${['N','U'].map(m=>`${esc(t('short')[m])} ${N(l.filter(x=>x.m===m).length)}`).join(' · ')}${s?.order?` · ✓ ${N(dn)}`:''}</span></div></div>`}).join('')}</div>
+ ${live?'':ctl+'<p class="note" style="text-align:center">'+(ar?'تظهر ورقة التحكيم والمصحف عند استدعاء المتسابق إلى المنصة.':'The judging sheet and Mushaf open when a contestant is called to the stage.')+'</p>'}</div>`}
+function renderDash(v){const s=st(),N=n=>lang==='ar'?arN(n):n,ar=lang==='ar';let h=demoBar()+dashHTML(s,s?.phase==='live');
+ if(s?.order){const done=STU.filter(x=>statusOf(x.id)==='d').length,pct=done/STU.length*100;
+  const sid=s.phase==='live'?s.order[s.cur]:null,u=sid&&STUM[sid],nx=s.phase==='live'?s.order.slice(s.cur+1,s.cur+4):[];
+  h+=`<div class="dg2"><div class="card"><h3 class="dh">${ar?'سير المسابقة':'Progress'}</h3><div class="dprog"><b>${N(Math.round(pct))}٪</b><span>${N(done)} ${ar?'من':'of'} ${N(STU.length)} ${esc(t('completed'))}</span></div><div class="dbar"><i style="width:${pct}%"></i></div>
+   ${CAT_ORDER.map(c=>{const l=STU.filter(x=>x.c===c),d=l.filter(x=>statusOf(x.id)==='d').length;return `<div class="drow"><span>${esc(L(CATS[c]))}</span><div class="dbar sm"><i style="width:${d/l.length*100}%"></i></div><span class="num">${N(d)}/${N(l.length)}</span></div>`}).join('')}</div>
+  <div class="card"><h3 class="dh">${ar?'على المنصة الآن':'On stage now'}</h3>${u?`<div class="dnow"><div class="shName">${esc(u.n)}</div><div class="shHead"><span class="shBadge cat">${esc(L(CATS[u.c]))}</span><span class="shBadge c${u.m}">${FLAG}${esc(L(CENTERS[u.m]))}</span></div>
+   <div class="jst" style="margin:10px 0">${JUDGES.map(j=>{const ok=S.marks[mid(j.id,sid)]?.submitted;return `<span class="${ok?'ok':''}">${ok?'✓':'…'} ${esc(L(j))}</span>`}).join('')}</div><button class="pri" data-v="stage">${ar?'فتح ورقة التحكيم':'Open judging sheet'}</button></div>
+   ${nx.length?`<h4 class="dsub">${ar?'التالون':'Coming next'}</h4>${nx.map((x,i)=>`<div class="dnx"><span class="num">${N(s.cur+2+i)}</span><span>${esc(STUM[x].n)}</span><span class="note">${esc(L(CATS[STUM[x].c]))} · ${esc(t('short')[STUM[x].m])}</span></div>`).join('')}`:''}`:`<p>${esc(t('done'))}</p>`}</div></div>`;
+  const cm=['N','U'].map(m=>{const l=STU.filter(x=>x.m===m).map(x=>avgOf(x.id)).filter(Boolean).map(a=>a.total);return{m,av:l.length?l.reduce((a,b)=>a+b,0)/l.length:null,n:l.length,f:CAT_ORDER.filter(c=>rankCat(c)[0]?.s.m===m).length}});
+  h+=`<div class="dg2"><div class="card"><h3 class="dh">${esc(t('centerAvg'))}</h3>${cm.map(o=>`<div class="dcen"><div><span class="shBadge c${o.m}">${FLAG}${esc(t('short')[o.m])}</span></div><div class="dbar"><i class="c${o.m}" style="width:${o.av||0}%"></i></div><b class="num">${o.av==null?'—':num(o.av)}</b><span class="note">${N(o.n)} ${esc(t('completed'))} · ${ar?'المركز الأول في':'1st in'} ${N(o.f)}</span></div>`).join('')}</div>
+  <div class="card"><h3 class="dh">${ar?'المتصدّرون في كل فئة':'Leaders by category'}</h3>${CAT_ORDER.map(c=>{const r=rankCat(c)[0];return `<div class="dnx"><span><b>${esc(L(CATS[c]))}</b></span><span>${r?esc(r.s.n):'—'}</span><span class="num">${r?num(r.a.total):''}</span></div>`}).join('')}</div></div>`}
+ v.innerHTML=h}
+function renderStage(v){const s=st();
+ if(!loaded){stageKey='';v.innerHTML=`<div class="card">${esc(t('conn'))}</div>`;return}
+ if(!s||!s.order||s.phase!=='live'){stageKey='';v.innerHTML=demoBar()+dashHTML(s);return}
+ const sid=s.order[s.cur],u=STUM[sid],qs=s.q[sid]||[],m=myMark(sid);if(qTab>=qs.length)qTab=0;
+ const key=[sid,lang,qTab,m.submitted,store,m.off?.[qTab]||0].join('|');
+ if(key===stageKey){updSide(sid);return}stageKey=key;multi=null;$('mbar')?.classList.add('hide');
+ const nx=s.order[s.cur+1],dis=m.submitted?'disabled':'',N=n=>lang==='ar'?arN(n):n,q=qs[qTab];
+ const row=(k,d,c)=>`<div class="mrow"><span class="sy" style="color:${c}">${SYM[k]}</span><div><div class="nm">${t(k)}</div><div class="ds">−${num(sett().d[k])} ${lang==='ar'?'لكل خطأ':'each'} · ${k==='t'?t('taj'):t('hifz')}</div></div><div class="stp"><button data-adj="${k}-" ${dis} aria-label="−">−</button><b id="cn_${k}">0</b><button data-adj="${k}+" ${dis} aria-label="+">+</button></div></div>`;
+ v.innerHTML=demoBar()+`<div class="shTop"><div><div class="shLab">${esc(t('sheet'))} · ${lang==='ar'?'المتسابق على المنصة':'Contestant on stage'}</div><div class="shHead"><span class="shName">${esc(u.n)}</span><span class="shBadge cat">${lang==='ar'?'الفئة: ':''}${esc(L(CATS[u.c]))}</span><span class="shBadge c${u.m}">${FLAG}${esc(L(CENTERS[u.m]))}</span></div><div class="chips"><span>${esc(L(CATS[u.c].from))}</span><span>${t('turn')} ${N(s.cur+1)} ${t('of')} ${N(s.order.length)}</span>${nx?`<span>${t('up')}: ${esc(STUM[nx].n)}</span>`:''}<span>${t('judges')}: ${esc(L(me))}</span></div></div>
+ <div class="acts">${m.submitted?`<button id="editBtn">${t('edit')}</button>`:`<button class="pri" id="subBtn">${t('submit')}</button>`}${me?`<button id="nextBtn">${t('next')}</button>`:''}</div></div>
+ <div class="qbar"><div class="qtabs">${qs.map((x,i)=>`<button data-q="${i}" class="${i===qTab?'on':''}">${t('q')} ${N(i+1)}<span class="bd hide" id="bd${i}"></span></button>`).join('')}</div><div class="tot"><span id="myTot">0</span> <small>/${N(100)}</small></div></div>
+ <div class="grid"><div>
+  <div class="qcard"><div><h3 id="qTitle">${t('q')} ${N(qTab+1)}: ${esc(q?.p||'')}</h3><p><span class="pr">«${esc(q?.p||'')}»</span> · ${lang==='ar'?'الجزء '+arN(q?.j):'Juz '+q?.j} · ${esc(t('tapHint'))}</p></div>
+   <div class="ctl"><button id="multiBtn" ${dis} class="mb">⬚ ${lang==='ar'?'تحديد عدة كلمات':'Select several words'}</button><button data-len="-1" ${dis} aria-label="−">−</button><span class="ln" id="qLen">…</span><button data-len="1" ${dis} aria-label="+">+</button>${qTab>0?`<button data-q="${qTab-1}" aria-label="prev">${lang==='ar'?'›':'‹'}</button>`:''}${qTab<qs.length-1?`<button data-q="${qTab+1}" aria-label="next">${lang==='ar'?'‹':'›'}</button>`:''}</div></div>
+  <div class="frame"><div class="mus" id="mus"><span class="loading">${esc(t('loadTxt'))}</span></div></div></div>
+ <aside class="side"><div class="card"><h3>${lang==='ar'?'أخطاء هذا السؤال':'Mistakes in this question'}</h3>${row('r',0,'#2f4fb0')}${row('f',0,'#7b3fa8')}${row('l',0,'#c0262d')}${row('t',0,'#16805a')}
+  <div class="sum"><div><span>${t('hifz')}</span><b id="sH"></b></div><div><span>${t('taj')}</span><b id="sT"></b></div><div><span>${t('ada')}</span><b id="sA"></b></div></div></div>
+  <div class="card"><h3>${lang==='ar'?'الأداء (للاختبار كله)':'Performance (whole test)'}</h3><label>${t('ada')} /${N(5)}<input type="number" step="0.5" min="0" max="5" id="adaIn" value="${esc(m.ada??5)}" ${dis}></label><label>${t('notes')}<textarea id="notesIn" rows="2" ${dis}>${esc(m.notes||'')}</textarea></label></div>
+  <div class="card"><h3>${lang==='ar'?'تعليق على هذا السؤال':'Comment on this question'}</h3><textarea id="qcIn" rows="2" placeholder="${lang==='ar'?'لا يوجد تعليق':'No comment'}" ${dis}>${esc(m.qc?.[qTab]||'')}</textarea></div>
+  <div class="card"><h3>${t('waitJ')}</h3><div class="jst" id="jst"></div><p id="cd" style="font-weight:800;color:var(--cr);margin-bottom:0"></p></div>
+ </aside></div>`;
+ updSide(sid);drawMushaf(sid)}
+
+async function drawMushaf(sid){const s=st(),q=s.q[sid]?.[qTab],el=$('mus');if(!q||!el)return;const myKey=stageKey;
+ try{const p=await passage(q.k);if(stageKey!==myKey)return;const m=myMark(sid),w=m.q?.[qTab]||{},GM={};(m.gr?.[qTab]||[]).forEach(g=>g.i.forEach((x,j)=>GM[x]={k:g.k,f:j===0}));
+  let base=p.ends.findIndex(e=>e.acc>=q.l*LINE*0.92);if(base<0)base=p.ends.length-1;
+  const e=Math.max(0,Math.min(p.ends.length-1,base+(m.off?.[qTab]||0))),end=p.ends[e],showTo=p.ends[Math.min(p.ends.length-1,e+2)].i,f=p.ends[0];
+  const N=n=>lang==='ar'?arN(n):n;
+  $('qTitle').textContent=`${t('q')} ${N(qTab+1)}: ${lang==='ar'?'سورة ':''}${p.names[f.s]} ${N(f.a)}–${end.s!==f.s?(lang==='ar'?'سورة ':'')+p.names[end.s]+' ':''}${N(end.a)}`;
+  $('qLen').textContent=`≈ ${num(end.acc/LINE)} ${t('lines')} · ${N(e+1)} ${lang==='ar'?'آيات':'ayat'}`;
+  el.innerHTML=p.out.slice(0,showTo+1).map((it,i)=>{const bx=i>end.i?' bx':'';if(it.h)return `<div class="sh${bx}">سُورَةُ ${esc(it.h)}</div>`;if(it.b)return `<div class="bs${bx}">${esc(it.b)}</div>`;
+   if(it.n)return `<span class="an${bx}">﴿${arN(it.n)}﴾</span> `+(i===end.i?`<span class="stop">${esc(t('stop'))}</span> `:'');
+   const G=GM[i];return `<span class="w${bx}${G?.f?' g1':''}${multi?.has(i)?' msel':''}" data-i="${i}"${markAttr(w[i])}${G?` data-g="${G.k}" data-gs="${SYM[G.k]}"`:''}>${esc(it.w)}</span> `}).join('')}
+ catch(err){if(stageKey!==myKey)return;el.innerHTML=`<span class="loading">${esc(t('loadErr'))}</span> <button id="retryM">${esc(t('retry'))}</button>`}}
+const SYM={r:'△',f:'○',l:'□',t:'✕'};
+function markAttr(v){if(!v)return '';return ` data-m="${esc(v)}" data-b="${esc([...v].map(c=>SYM[c]).join(''))}" title="${esc([...v].map(c=>t(c)).join('، '))}"`}
+
+function updSide(sid){const m=myMark(sid),sc=judgeScore(m,sid),N=n=>num(n);if(!$('cn_r'))return;const c=sc.rows[qTab]?.c||{r:0,f:0,l:0,t:0};
+ for(const k of ['r','f','l','t'])$('cn_'+k).textContent=N(c[k]);
+ sc.rows.forEach((r,i)=>{const b=$('bd'+i);if(!b)return;const n=r.c.r+r.c.f+r.c.l+r.c.t;b.textContent=N(n);b.classList.toggle('hide',!n)});
+ $('sH').innerHTML=`${N(sc.hifz)}<small>/${N(80)}</small>`;$('sT').innerHTML=`${N(sc.taj)}<small>/${N(15)}</small>`;$('sA').innerHTML=`${N(sc.ada)}<small>/${N(5)}</small>`;
+ $('myTot').textContent=N(sc.total);
+ $('jst').innerHTML=JUDGES.map(j=>{const ok=S.marks[mid(j.id,sid)]?.submitted;return `<span class="${ok?'ok':''}">${ok?'✓':'…'} ${esc(L(j))}</span>`}).join('')}
+
+function renderOrder(v){const s=st();if(!s?.order){v.innerHTML=`<div class="card">${esc(t('waitStart'))}</div>`;return}
+ v.innerHTML=`<div class="ban sm">${t('order')}</div><div class="card scroll"><table class="rk"><thead><tr><th>#</th><th>${t('name')}</th><th>${t('markaz')}</th><th>${t('cat')}</th><th>${lang==='ar'?'الحالة':'Status'}</th><th>${t('avg')}</th></tr></thead><tbody>${s.order.map((sid,i)=>{const u=STUM[sid],a=avgOf(sid),stt=statusOf(sid);return `<tr style="${stt==='s'?'background:var(--soft);font-weight:800':''}"><td class="num">${lang==='ar'?arN(i+1):i+1}</td><td>${esc(u.n)}</td><td>${esc(L(CENTERS[u.m]))}</td><td>${esc(L(CATS[u.c]))}</td><td>${esc(t('status')[stt])}</td><td class="num">${a?num(a.total):'—'}</td></tr>`}).join('')}</tbody></table></div>`}
+
+function rankCat(c){return STU.filter(s=>s.c===c).map(s=>({s,a:avgOf(s.id)})).filter(x=>x.a).sort((x,y)=>y.a.total-x.a.total||y.a.hifz-x.a.hifz)}
+function renderResults(v){const s=st();let h=demoBar()+`<div class="ban sm">${t('results')}</div><div class="row"><button data-pdf="results">PDF ⤓</button><button id="copyBtn">${t('copy')}</button><span class="note" id="copyMsg"></span><span class="note" id="pdfMsg"></span></div>`;
+ const cm={N:[],U:[]};STU.forEach(x=>{const a=avgOf(x.id);if(a)cm[x.m].push(a.total)});
+ h+=`<div class="card"><h3 style="margin-top:0">${t('centerAvg')}</h3>${['N','U'].map(m=>{const arr=cm[m],av=arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:0;return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(L(CENTERS[m]))}</span><b class="num">${arr.length?num(av):'—'}</b></div><div style="height:10px;background:var(--soft);border-radius:6px"><div style="height:100%;width:${av}%;background:var(--grad);border-radius:6px"></div></div></div>`}).join('')}</div>`;
+ for(const c of CAT_ORDER){const rk=rankCat(c);h+=`<div class="card scroll"><h3 style="margin-top:0">${esc(L(CATS[c]))}</h3>`;
+  if(!rk.length){h+=`<p class="note">${t('none')}</p></div>`;continue}
+  h+=`<table class="rk"><thead><tr><th>${t('rank')}</th><th>${t('name')}</th><th>${t('markaz')}</th>${JUDGES.map(j=>`<th>${esc(L(j))}</th>`).join('')}<th>${t('avg')}</th></tr></thead><tbody>`+
+  rk.map((x,i)=>`<tr><td class="num"><b>${lang==='ar'?arN(i+1):i+1}</b></td><td><details><summary>${esc(x.s.n)}</summary>${judgeDetail(x.s.id)}</details></td><td>${esc(L(CENTERS[x.s.m]))}</td>${JUDGES.map(j=>{const m=S.marks[mid(j.id,x.s.id)];return `<td class="num">${m?.submitted?num(judgeScore(m,x.s.id).total):'—'}</td>`}).join('')}<td class="num"><b>${num(x.a.total)}</b></td></tr>`).join('')+`</tbody></table></div>`}
+ v.innerHTML=h}
+function judgeDetail(sid){const qs=st()?.q?.[sid]||[];return `<div style="font-size:14px;text-align:start">${qs.map((q,i)=>`<div>${t('q')}${i+1}: ${esc(q.p)} (${esc(q.k)})</div>`).join('')}${JUDGES.map(j=>{const m=S.marks[mid(j.id,sid)];if(!m?.submitted)return `<div>${esc(L(j))}: —</div>`;const sc=judgeScore(m,sid);
+ return `<div style="margin-top:6px"><b>${esc(L(j))}</b>: ${t('hifz')} ${num(sc.hifz)} (${sc.rows.map(r=>`△${r.c.r} ○${r.c.f} □${r.c.l}`).join(' | ')}) · ${t('taj')} ${num(sc.taj)} · ${t('ada')} ${num(sc.ada)} = <b>${num(sc.total)}</b>${m.notes?`<br><i>${esc(m.notes)}</i>`:''}</div>`}).join('')}</div>`}
+function reportText(){let o=t('title')+'\n';for(const c of CAT_ORDER){const rk=rankCat(c);if(!rk.length)continue;o+='\n'+L(CATS[c])+'\n';rk.forEach((x,i)=>{o+=`${i+1}. ${x.s.n} — ${L(CENTERS[x.s.m])} — ${JUDGES.map(j=>{const m=S.marks[mid(j.id,x.s.id)];return L(j)+': '+(m?.submitted?Math.round(judgeScore(m,x.s.id).total*100)/100:'-')}).join(' | ')} — ${t('avg')}: ${Math.round(x.a.total*100)/100}\n`})}return o}
+
+function renderSettings(v){const se=sett();v.innerHTML=`<div class="ban sm">${t('settings')}</div><div class="card"><h3 style="margin-top:0">${t('dedT')}</h3><div class="row">${['r','f','l','t'].map(k=>`<label>${SYM[k]} ${t(k)} <input type="number" step="0.25" min="0" id="d_${k}" value="${se.d[k]}" style="width:80px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)"></label>`).join('')}</div>
+ <h3>${t('linesT')}</h3><div class="row">${CAT_ORDER.map(c=>`<label>${esc(L(CATS[c]))} <input type="number" min="3" max="20" id="l_${c}" value="${se.lines[c]}" style="width:70px;border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--paper)"></label>`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button class="pri" id="saveSet">${t('save')}</button><span class="note" id="setMsg"></span></div></div>
+ <div class="card"><button id="resetBtn" style="border-color:var(--cr);color:var(--cr)">${t('reset')}</button></div>`}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-i]');
+ if(!b){return}
+ if(b.dataset.j){pickJ=b.dataset.j;renderChrome();$('pinIn').focus();return}
+ if(b.id==='pinGo')return login();
+ if(b.id==='eyeBtn'||b.closest?.('#eyeBtn')){const i=$('pinIn');i.type=i.type==='password'?'text':'password';return}
+ if(b.id==='langBtn2'){$('langBtn').click();return}
+ if(b.id==='langBtn'){lang=lang==='ar'?'en':'ar';lsSet('hk_lang',lang);try{localStorage.setItem('hk_lang',lang)}catch(_){}stageKey='';renderChrome();if(me)renderMain();return}
+ if(b.id==='outBtn'){fbAuth?.signOut().catch(()=>{});me=null;try{localStorage.removeItem('hk_me')}catch(_){}closePop();renderChrome();return}
+ if(b.dataset.v){view=b.dataset.v;closePop();closeSide();renderChrome();renderMain();return}
+ if(b.dataset.q){qTab=+b.dataset.q;closePop();stageKey='';renderMain();return}
+ if(b.id==='drawBtn'||b.id==='demoBtn'){const md=document.querySelector('input[name=md]:checked')?.value||'cat';startComp(md,b.id==='demoBtn');return}
+ if(b.id==='menuBtn'){$('side').classList.toggle('open');$('bk').classList.toggle('hide',!$('side').classList.contains('open'));return}
+ if(b.dataset.sid){stuDlg(b.dataset.sid);return}
+ if(b.id==='callNowBtn'){$('dlg').classList.add('hide');callNow(b.dataset.s,false);return}
+ if(b.id==='retestBtn'){$('dlg').innerHTML=`<div><p>${esc(t('retestQ'))}</p><div class="row"><button class="pri" id="retestYes" data-s="${esc(b.dataset.s)}">${t('retest')}</button><button id="rsNo">${t('no')}</button></div></div>`;return}
+ if(b.id==='retestYes'){$('dlg').classList.add('hide');callNow(b.dataset.s,true);return}
+ if(b.id==='nextBtn'){advancing=st().order[st().cur];callNext();return}
+ if(b.id==='retryM'){const s=st();drawMushaf(s.order[s.cur]);return}
+ if(b.id==='subBtn'){openReview();return}
+ if(b.id==='cfmSub'){$('dlg').classList.add('hide')}
+ if(b.id==='cfmSub'||b.id==='editBtn'){const sid=st().order[st().cur],m={...myMark(sid)};readInputs(m);m.submitted=b.id==='cfmSub';if(m.submitted)showThanks(sid);m.t=Date.now();saveMark(m,true);stageKey='';renderMain();return}
+ if(b.id==='copyBtn'){navigator.clipboard?.writeText(reportText()).then(()=>{$('copyMsg').textContent=t('copied')},()=>{});return}
+ if(b.id==='saveSet'){const s=st()?JSON.parse(JSON.stringify(st())):{};const se=sett();['r','f','l','t'].forEach(k=>se.d[k]=Math.max(0,+$('d_'+k).value||0));CAT_ORDER.forEach(c=>se.lines[c]=Math.max(3,+$('l_'+c).value||7));s.settings=se;saveState(s);$('setMsg').textContent=t('saved');return}
+ if(b.id==='resetBtn'){$('dlg').innerHTML=`<div><p>${esc(t('resetQ'))}</p><div class="row"><button class="pri" id="rsYes">${t('yes')}</button><button id="rsNo">${t('no')}</button></div></div>`;$('dlg').classList.remove('hide');return}
+ if(b.dataset.pdf){doPDF(b.dataset.pdf);return}
+ if(b.id==='thxOk'){$('call').classList.add('hide');return}
+ if(b.id==='rsNo'){$('dlg').classList.add('hide');return}
+ if(b.id==='rsYes'){$('dlg').classList.add('hide');doReset();return}
+ if(b.dataset.i!=null&&b.classList.contains('w')){if(multi){const i=+b.dataset.i;multi.has(i)?multi.delete(i):multi.add(i);b.classList.toggle('msel');showMbar();return}return openPop(b)}
+ if(b.id==='multiBtn'){multi?endMulti():startMulti(null);return}
+ if(b.dataset.gk){if(b.dataset.gk==='x')return endMulti();return applyGroup(b.dataset.gk)}
+ if(b.dataset.mk)return applyMark(b.dataset.mk);
+ if(b.dataset.adj)return adjCount(b.dataset.adj[0],b.dataset.adj[1]==='+'?1:-1);
+ if(b.dataset.len){const sid=st().order[st().cur],m=JSON.parse(JSON.stringify(myMark(sid)));m.off=m.off||{};m.off[qTab]=(m.off[qTab]||0)+(+b.dataset.len);saveMark(m,false);closePop();renderMain();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pinIn')login();if(e.key==='Escape')closePop()});
+document.addEventListener('input',e=>{if(!['adaIn','notesIn','qcIn'].includes(e.target.id))return;const sid=st().order[st().cur],m={...myMark(sid)};readInputs(m);saveMark(m,false);updSide(sid)});
+function readInputs(m){if($('tajAdj'))m.tajAdj=Math.max(0,+$('tajAdj').value||0);if($('adaIn')){const v=$('adaIn').value;m.ada=v===''?5:Math.min(5,Math.max(0,+v))}if($('notesIn'))m.notes=$('notesIn').value;if($('qcIn')){m.qc={...(m.qc||{})};m.qc[qTab]=$('qcIn').value}}
+async function login(){const j=JUDGES.find(x=>x.id===pickJ);if(!j){$('pinErr').textContent=t('pick');return}const pw=$('pinIn').value.trim();if(pw!==j.pin){$('pinErr').textContent=t('pinBad');return}
+ if(fbAuth){$('pinErr').textContent=lang==='ar'?'جارٍ تسجيل الدخول…':'Signing in…';try{await fbAuth.signInWithEmailAndPassword(j.id+'@hakam-musabaqa.app','hakam'+pw)}catch(e){console.warn(e);$('pinErr').textContent=lang==='ar'?'تعذّر تسجيل الدخول. تحقّق من الاتصال بالإنترنت وحاول مجددًا.':'Could not sign in. Check the internet connection and try again.';return}}
+ else if(store==='conn'){$('pinErr').textContent=lang==='ar'?'جارٍ الاتصال… حاول بعد لحظات.':'Connecting… try again in a moment.';return}
+ me=j;$('pinErr').textContent='';$('pinIn').value='';lsSet('hk_me',j.id);view='stage';stageKey='';renderChrome();afterData()}
+async function doReset(){if(db){for(const id of Object.keys(S.marks))await queue(()=>db.doc('marks/'+id).delete());await queue(()=>db.doc('comp/state').delete())}
+ for(const id of Object.keys(S.marks))try{localStorage.removeItem('hk_draft_'+id)}catch(_){}S.marks={};S.state=null;lsSet('hk_marks',{});try{localStorage.removeItem('hk_state')}catch(_){}advancing=null;lastCur=null;stageKey='';view='stage';renderChrome();renderMain()}
+
+
+let multi=null;
+function startMulti(i){const m=myMark(st().order[st().cur]);if(m.submitted)return;multi=new Set(i!=null?[i]:[]);document.querySelectorAll('.w').forEach(el=>el.classList.toggle('msel',multi.has(+el.dataset.i)));$('multiBtn')?.classList.add('on');showMbar()}
+function endMulti(){multi=null;document.querySelectorAll('.w.msel').forEach(el=>el.classList.remove('msel'));$('multiBtn')?.classList.remove('on');$('mbar').classList.add('hide')}
+function showMbar(){const n=multi?.size||0,ar=lang==='ar',d=sett().d;const words=[...(multi||[])].sort((a,b)=>a-b).map(i=>document.querySelector(`.w[data-i="${i}"]`)?.textContent||'').join(' ');
+ $('mbar').innerHTML=`<div class="mt"><b>${ar?'تحديد عدة كلمات':'Select several words'}</b> <span>${n?`${ar?'المحدد':'Selected'} (${num(n)}): <span class="mw2">${esc(words)}</span>`:(ar?'اضغط على الكلمات في المصحف لتحديدها':'Tap words in the Mushaf to select them')}</span><small>${ar?'تُعلَّم الكلمات المحددة معًا وتُحسب خطأً واحدًا':'Selected words are marked together and count as one mistake'}</small></div>
+ <div class="mbt">${['r','f','l','t'].map(k=>`<button class="${k}" data-gk="${k}" ${n?'':'disabled'}><i>${SYM[k]}</i> ${t(k)} <small>−${num(d[k])}</small></button>`).join('')}<button data-gk="x">${t('close')}</button></div>`;$('mbar').classList.remove('hide')}
+function applyGroup(k){const sid=st().order[st().cur],idx=[...(multi||[])].sort((a,b)=>a-b);if(!idx.length)return;
+ const m=JSON.parse(JSON.stringify(myMark(sid)));m.gr=m.gr||{};m.gr[qTab]=(m.gr[qTab]||[]).filter(g=>!g.i.some(x=>idx.includes(x)));m.gr[qTab].push({i:idx,k});saveMark(m,false);endMulti();updSide(sid);drawMushaf(sid)}
+function removeGroup(i){const sid=st().order[st().cur],m=JSON.parse(JSON.stringify(myMark(sid)));if(!m.gr?.[qTab])return;m.gr[qTab]=m.gr[qTab].filter(g=>!g.i.includes(i));saveMark(m,false);updSide(sid);drawMushaf(sid)}
+function openPop(el){const m=myMark(st().order[st().cur]);if(m.submitted)return;document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');sel=+el.dataset.i;
+ const p=$('pop'),d=sett().d,v=el.dataset.m||'',N=n=>num(n),DS={r:{ar:'تردّد أو أعاد التلاوة وصحّح بنفسه',en:'Repeated / self-corrected'},f:{ar:'توقّف ففتح عليه المحكّم',en:'Stopped; judge prompted'},l:{ar:'خطأ في الحفظ أو الحركة',en:'Wrong word or vowel'},t:{ar:'إخلال بحكم تجويدي',en:'Tajweed rule missed'}};
+ const GG=(m.gr?.[qTab]||[]).find(g=>g.i.includes(sel));
+ p.innerHTML=(GG?`<div class="gin">${lang==='ar'?'هذه الكلمة ضمن مجموعة كلمات معلَّمة (تُحسب خطأً واحدًا):':'Part of a marked word group (counts once):'} <span class="c${GG.k.toUpperCase()}">${SYM[GG.k]} ${esc(t(GG.k))}</span> <button data-mk="g">${lang==='ar'?'حذف علامة المجموعة':'Remove group mark'}</button></div>`:'')+`<div class="ph"><span class="pw">${esc(el.textContent)}</span><span class="pq">${lang==='ar'?'اختر نوع الخطأ في هذه الكلمة':'Choose the mistake on this word'}</span></div>`+(v?`<div class="cur">${[...v].map(c=>`<span class="c${c.toUpperCase()}">${SYM[c]} ${esc(t(c))}</span>`).join('')}</div>`:'')+
+ `<div class="bt">${['r','f','l','t'].map(k=>`<button class="${k}" data-mk="${k}"><i>${SYM[k]}</i><span><b>${t(k)}</b> <small>${esc(DS[k].ar)} · −${N(d[k])} ${k==='t'?t('taj'):t('hifz')}</small></span></button>`).join('')}</div><div class="ft"><button data-mk="m">⬚ ${lang==='ar'?'عدة كلمات':'Several words'}</button><button data-mk="u">↶ ${t('undo')}</button><button data-mk="x">${t('clear')}</button><button data-mk="c">${t('close')}</button></div>`;
+ p.classList.remove('hide');const r=el.getBoundingClientRect(),pw=p.offsetWidth,ph=p.offsetHeight;
+ let x=r.left+r.width/2-pw/2+scrollX;x=Math.max(scrollX+8,Math.min(x,scrollX+innerWidth-pw-8));let y=r.top+scrollY-ph-12;if(r.top-ph-12<60)y=r.bottom+scrollY+12;
+ p.style.left=x+'px';p.style.top=y+'px'}
+function closePop(){$('pop').classList.add('hide');document.querySelectorAll('.w.sel').forEach(x=>x.classList.remove('sel'));sel=null}
+function setWordEl(i,v){const el=document.querySelector(`.w[data-i="${i}"]`);if(!el)return;if(v){el.dataset.m=v;el.dataset.b=[...v].map(c=>SYM[c]).join('');el.title=[...v].map(c=>t(c)).join('، ')}else{delete el.dataset.m;delete el.dataset.b;el.removeAttribute('title')}}
+function applyMark(k){if(k==='c'||sel==null)return closePop();if(k==='m'){const i=sel;closePop();return startMulti(i)}if(k==='g'){const i=sel;closePop();return removeGroup(i)}const sid=st().order[st().cur],m=JSON.parse(JSON.stringify(myMark(sid)));m.q=m.q||[];m.q[qTab]=m.q[qTab]||{};const w=m.q[qTab];let v=w[sel]||'';
+ if(k==='u')v=v.slice(0,-1);else if(k==='x')v='';else v+=k;if(v)w[sel]=v;else delete w[sel];saveMark(m,false);setWordEl(sel,v);updSide(sid);closePop()}
+function adjCount(k,d){const sid=st().order[st().cur],m=JSON.parse(JSON.stringify(myMark(sid)));if(m.submitted)return;m.qx=m.qx||{};m.qx[qTab]={...(m.qx[qTab]||{})};const x=m.qx[qTab];
+ if(d>0)x[k]=(x[k]||0)+1;else if((x[k]||0)>0)x[k]--;else if((m.gr?.[qTab]||[]).some(g=>g.k===k)){const G=m.gr[qTab];G.splice(G.map(g=>g.k).lastIndexOf(k),1);saveMark(m,false);updSide(sid);drawMushaf(sid);return}else{const w=m.q?.[qTab]||{};const idx=Object.keys(w).map(Number).filter(i=>w[i].includes(k)).sort((a,b)=>b-a)[0];if(idx==null)return;const v=w[idx],p=v.lastIndexOf(k);const nv=v.slice(0,p)+v.slice(p+1);if(nv)w[idx]=nv;else delete w[idx];setWordEl(idx,nv)}
+ saveMark(m,false);updSide(sid)}
+document.addEventListener('pointerdown',e=>{if(!$('pop').classList.contains('hide')&&!e.target.closest('#pop,.w'))closePop()});
+
+function demoBar(){return st()?.demo?`<div class="demo"><span>${esc(t('demoOn'))}</span><button id="resetBtn">${esc(t('demoDel'))}</button></div>`:''}
+function closeSide(){$('side').classList.remove('open');$('bk').classList.add('hide')}
+$('bk').addEventListener('click',closeSide);
+const FLAG='<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M1 0v12" stroke="#fff" stroke-width="1.4"/><path d="M1.7 1h7l-2 2.5 2 2.5h-7z" fill="#fff"/></svg>';
+function rosterList(){const s=st(),N=n=>lang==='ar'?arN(n):n;let h='';
+ for(const c of CAT_ORDER){let list=STU.filter(x=>x.c===c);if(s?.order)list=list.slice().sort((a,b)=>s.order.indexOf(a.id)-s.order.indexOf(b.id));
+  const dn=list.filter(x=>statusOf(x.id)==='d').length;
+  h+=`<div class="cg"><h4><span>${esc(L(CATS[c]))}</span><span>${N(dn)}/${N(list.length)}</span></h4>`+['N','U'].map(mm=>`<div class="cn"><span class="fl f${mm}">${FLAG}${esc(t('short')[mm])}</span> ${esc(L(CENTERS[mm]))}</div>`+list.filter(x=>x.m===mm).map(x=>{const stt=statusOf(x.id),a=avgOf(x.id),pos=s?.order?s.order.indexOf(x.id)+1:0;
+   const lab=stt==='d'?'✓ '+(a?num(a.total):''):stt==='s'?t('status').s:(pos?'#'+N(pos):'');
+   return `<button class="sb ${stt==='d'?'done':stt==='s'?'now':''}" data-sid="${x.id}"><span class="fl f${x.m}">${FLAG}${esc(t('short')[x.m])}</span><span class="nm"><span>${esc(x.n)}</span><span class="st">${esc(lab)}</span></span></button>`}).join('')).join('')+`</div>`}
+ return h}
+function renderRoster(v){v.innerHTML=demoBar()+`<div class="ban sm">${t('roster')}</div><div class="row"><button data-pdf="names">PDF ⤓</button><span id="pdfMsg" class="note"></span></div><div class="card roster">${rosterList()}</div>`}
+function renderSide(){const s=st(),N=n=>lang==='ar'?arN(n):n,nav=['dash','stage','roster','order','results','reports','settings'];
+ const done=STU.filter(x=>statusOf(x.id)==='d').length;
+ let h=`<div class="nav">${nav.map(v=>`<button data-v="${v}" class="${v===view?'on':''}">${t(v)}</button>`).join('')}</div>`+demoBar()+
+ `<div class="tally"><div class="cs"><span>${t('totalStu')}</span><span>${N(done)} ${t('completed')}</span></div><div class="big">${N(STU.length)}</div><div class="bar"><i style="width:${done/STU.length*100}%"></i></div><div class="cs">${['N','U'].map(m=>`<span>${esc(t('short')[m])}: ${N(STU.filter(x=>x.m===m).length)}</span>`).join('')}</div></div>`;
+ h+=`<button class="danger" id="resetBtn">${esc(t('restartAll'))}</button>`;
+ const sc=$('side').scrollTop;$('side').innerHTML=h;$('side').scrollTop=sc}
+function stuDlg(sid){const u=STUM[sid],s=st(),stt=statusOf(sid),a=avgOf(sid);
+ $('dlg').innerHTML=`<div><span class="note">${esc(L(CENTERS[u.m]))} · ${esc(L(CATS[u.c]))}</span><h3 style="margin:4px 0 8px">${esc(u.n)}</h3><p style="margin:0 0 8px">${esc(t('status')[stt])}${a?` · ${t('avg')}: <b>${num(a.total)}</b>`:''}</p>${s?.order?judgeDetail(sid):''}
+ <div class="row" style="margin-top:12px">${s?.order&&stt!=='s'?`<button class="pri" id="callNowBtn" data-s="${sid}">${t('callNow')}</button>`:''}${s?.order&&(stt!=='w'||JUDGES.some(j=>S.marks[mid(j.id,sid)]))?`<button id="retestBtn" data-s="${sid}" style="border-color:var(--cr);color:var(--cr)">${t('retest')}</button>`:''}<button id="rsNo">${t('close')}</button></div></div>`;
+ $('dlg').classList.remove('hide');closeSide()}
+async function wipe(sid){for(const j of JUDGES){const id=mid(j.id,sid);delete S.marks[id];try{localStorage.removeItem('hk_draft_'+id)}catch(_){}clearTimeout(timers[id]);if(db)await queue(()=>db.doc('marks/'+id).delete())}if(!db)lsSet('hk_marks',S.marks)}
+async function callNow(sid,doWipe){if(doWipe)await wipe(sid);const s=JSON.parse(JSON.stringify(st()));if(!s?.order)return;const cur=s.order[s.cur];
+ if(!(cur===sid&&s.phase==='live')){const o=s.order.filter(x=>x!==sid);let pos;if(s.phase==='done')pos=o.length;else pos=o.indexOf(cur);o.splice(pos,0,sid);s.order=o;s.cur=pos;s.phase='live'}
+ s.q[sid]=genQs(sid,s);s.callId=Math.random().toString(36).slice(2);qTab=0;stageKey='';view='stage';if(lastCur===sid)lastCur=null;saveState(s);renderChrome()}
+
+function renderWel(){const w=$('wel');w.classList.toggle('hide',!me);if(!me)return;w.innerHTML=`<div class="wel"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9l-5 4.3L17.5 20 12 16.6 6.5 20 8 13.3 3 9l6.4-.8z" fill="#c9a24f"/></svg><div><b>${esc(t('hi'))}، ${esc(L(me))}</b><br><span>${esc(t('hiMsg'))}</span></div></div>`}
+function showThanks(sid){const u=STUM[sid],h=JUDGES.find(j=>j.head);const msg=(me.head?t('thxHead'):t('thxMsg')).replace('{s}',u.n).replace('{h}',L(h));
+ const c=$('call');c.innerHTML=`<div class="thx"><div class="ic">✓</div><h3>${esc(t('thx'))}، ${esc(L(me))}</h3><p>${esc(msg)}</p><button class="pri" id="thxOk">${esc(t('close'))}</button></div>`;c.classList.remove('hide');clearTimeout(showThanks.t);showThanks.t=setTimeout(()=>c.classList.add('hide'),5000)}
+function openReview(){const sid=st().order[st().cur],u=STUM[sid],m=JSON.parse(JSON.stringify(myMark(sid)));readInputs(m);saveMark(m,false);const sc=judgeScore(m,sid),qs=st().q[sid]||[],N=n=>num(n);
+ $('dlg').innerHTML=`<div class="rv"><h3>${esc(t('rev'))}</h3><p class="note" style="margin:0">${esc(u.n)} · ${esc(L(CENTERS[u.m]))} · ${esc(L(CATS[u.c]))} · ${esc(L(me))}</p>
+ <div class="scroll"><table><thead><tr><th>${t('q')}</th><th>△</th><th>○</th><th>□</th><th>✕</th><th>${t('hifz')}</th></tr></thead><tbody>${sc.rows.map((r,i)=>`<tr><td style="text-align:start">${N(i+1)}. ${esc(qs[i]?.p||'')} <span class="note">(${esc(qs[i]?.k||'')})</span>${m.qc?.[i]?`<br><span class="note">${esc(t('qc'))}: ${esc(m.qc[i])}</span>`:''}</td><td>${N(r.c.r)}</td><td>${N(r.c.f)}</td><td>${N(r.c.l)}</td><td>${N(r.c.t)}</td><td><b>${N(r.sc)}</b>/${N(sc.per)}</td></tr>`).join('')}</tbody></table></div>
+ <table><tr><th>${t('hifz')}</th><th>${t('taj')}</th><th>${t('ada')}</th></tr><tr><td>${N(sc.hifz)}/${N(80)}</td><td>${N(sc.taj)}/${N(15)}</td><td>${N(sc.ada)}/${N(5)}</td></tr></table>
+ <div class="tt">${t('total')}: ${N(sc.total)} / ${N(100)}</div>${m.notes?`<p><b>${t('notes')}:</b> ${esc(m.notes)}</p>`:''}<p class="note">${esc(t('revNote'))}</p>
+ <div class="row"><button class="pri" id="cfmSub">${esc(t('cfm'))}</button><button id="rsNo">${esc(t('back'))}</button></div></div>`;$('dlg').classList.remove('hide')}
+
+/* ---------- reports, certificates & PDF ---------- */
+const ORD=['الأول','الثاني','الثالث','الرابع','الخامس','السادس'];
+const SEAL=`<svg viewBox="0 0 40 40" width="64" height="64" aria-hidden="true"><defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#b3263a"/></linearGradient></defs><circle cx="20" cy="20" r="19" fill="#c9a24f"/><circle cx="20" cy="20" r="16.5" fill="url(#gp)"/><path d="M10 25c4-3 7-3 10 0 3-3 6-3 10 0V14c-4-3-7-3-10 0-3-3-6-3-10 0z" fill="#fff8e2"/><path d="M20 14v11" stroke="#b3263a" stroke-width="1.6"/></svg>`;
+const aN=n=>Number(n).toLocaleString('ar-EG');
+const aS=n=>(Math.round(n*100)/100).toLocaleString('ar-EG');
+function compDate(){const d=new Date(st()?.started||Date.now());let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){}
+ return (h?h+' — ':'')+new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(d)}
+function rankOf(sid){const c=STUM[sid].c,rk=rankCat(c);const i=rk.findIndex(x=>x.s.id===sid);return i<0?null:{r:i+1,n:rk.length,a:rk[i].a}}
+const pHead=(title,sub)=>`<div class="ph">${SEAL}<div><div class="pt">مسابقة القرآن الكريم بين المراكز</div><div class="ps">مركز ذا النورين لتحفيظ القرآن الكريم · مركز نور الأمة لتحفيظ القرآن الكريم</div></div></div><div class="pb">${title}</div>${sub?`<div class="pd">${sub}</div>`:''}`;
+const pFoot=()=>`<div class="pf"><span>حَكَم — نظام تحكيم المسابقات القرآنية</span><span>${esc(compDate())}</span><span>صفحة {{P}} من {{N}}</span></div>`;
+const page=(inner,land)=>({html:inner,land});
+const sigs=()=>`<div class="sg">${JUDGES.map(j=>`<div><div class="sl"></div><b>${esc(j.ar)}</b><span>${j.head?'رئيس لجنة التحكيم':'عضو لجنة التحكيم'}</span></div>`).join('')}</div>`;
+const flag=m=>`<span class="pfl ${m==='N'?'pN':'pU'}">${esc(TX.ar.short[m])}</span>`;
+
+function namesPages(){const s=st();let h=pHead('قائمة المتسابقين',`إجمالي المتسابقين: ${aN(STU.length)} · ${esc(TX.ar.short.N)}: ${aN(STU.filter(x=>x.m==='N').length)} · ${esc(TX.ar.short.U)}: ${aN(STU.filter(x=>x.m==='U').length)}`)+'<div class="g2">';
+ for(const c of CAT_ORDER){let list=STU.filter(x=>x.c===c);list=list.slice().sort((a,b)=>a.m.localeCompare(b.m)||(s?.order?s.order.indexOf(a.id)-s.order.indexOf(b.id):0));
+  h+=`<div class="blk"><h4>${esc(CATS[c].ar)} <small>${esc(CATS[c].from.ar)}</small></h4><table class="pt2"><tr><th>م</th><th>اسم المتسابق</th><th>المركز</th>${s?.order?'<th>الدور</th>':''}</tr>${list.map((x,i)=>`<tr><td>${aN(i+1)}</td><td class="nm">${esc(x.n)}</td><td>${flag(x.m)}</td>${s?.order?`<td>${aN(s.order.indexOf(x.id)+1)}</td>`:''}</tr>`).join('')}</table></div>`}
+ return [page(h+'</div>'+pFoot())]}
+
+function rankTable(c){const rk=rankCat(c),pend=STU.filter(x=>x.c===c&&!avgOf(x.id));
+ return `<div class="blk"><h4>${esc(CATS[c].ar)} <small>${esc(CATS[c].from.ar)}</small></h4><table class="pt2"><tr><th>الرتبة</th><th>اسم المتسابق</th><th>المركز</th>${JUDGES.map(j=>`<th>${esc(j.ar)}</th>`).join('')}<th>المعدل</th></tr>`+
+ rk.map((x,i)=>`<tr class="${i<3?'tp':''}"><td>${ORD[i]||aN(i+1)}</td><td class="nm">${esc(x.s.n)}</td><td>${flag(x.s.m)}</td>${JUDGES.map(j=>{const m=S.marks[mid(j.id,x.s.id)];return `<td>${m?.submitted?aS(judgeScore(m,x.s.id).total):'—'}</td>`}).join('')}<td><b>${aS(x.a.total)}</b></td></tr>`).join('')+
+ pend.map(x=>`<tr class="pn"><td>—</td><td class="nm">${esc(x.n)}</td><td>${flag(x.m)}</td><td colspan="${JUDGES.length+1}">لم يُختبر بعد</td></tr>`).join('')+`</table></div>`}
+function resultsPages(title){const a=[['c1','c15','c2'],['c3','c4','c5']];return a.map((g,i)=>page(pHead(title||'النتائج والترتيب النهائي',i?'تابع':'معدل درجات المحكّمين الثلاثة من ١٠٠')+g.map(rankTable).join('')+(i===1?sigs():'')+pFoot()))}
+
+function generalPages(){const done=STU.filter(x=>avgOf(x.id)),avgs=done.map(x=>avgOf(x.id).total),mean=avgs.length?avgs.reduce((a,b)=>a+b,0)/avgs.length:0,top=done.slice().sort((a,b)=>avgOf(b.id).total-avgOf(a.id).total)[0];
+ const cen=['N','U'].map(m=>{const l=done.filter(x=>x.m===m).map(x=>avgOf(x.id).total);const firsts=CAT_ORDER.filter(c=>rankCat(c)[0]?.s.m===m).length;const pod=CAT_ORDER.reduce((n,c)=>n+rankCat(c).slice(0,3).filter(x=>x.s.m===m).length,0);return{m,n:STU.filter(x=>x.m===m).length,t:l.length,av:l.length?l.reduce((a,b)=>a+b,0)/l.length:0,firsts,pod}});
+ let p1=pHead('التقرير العام للمسابقة',esc(compDate()))+`<div class="kp"><div><b>${aN(STU.length)}</b><span>إجمالي المتسابقين</span></div><div><b>${aN(done.length)}</b><span>أتمّوا الاختبار</span></div><div><b>${avgs.length?aS(mean):'—'}</b><span>المعدل العام</span></div><div><b>${top?aS(avgOf(top.id).total):'—'}</b><span>أعلى درجة${top?' — '+esc(top.n):''}</span></div></div>`+
+ `<h3 class="h3">مقارنة المراكز</h3><table class="pt2"><tr><th>المركز</th><th>عدد المتسابقين</th><th>أتمّوا</th><th>متوسط الدرجات</th><th>المراكز الأولى</th><th>ضمن الثلاثة الأوائل</th></tr>${cen.map(c=>`<tr><td class="nm">${esc(CENTERS[c.m].ar)}</td><td>${aN(c.n)}</td><td>${aN(c.t)}</td><td><div class="br"><i style="width:${c.av}%"></i><b>${c.t?aS(c.av):'—'}</b></div></td><td>${aN(c.firsts)}</td><td>${aN(c.pod)}</td></tr>`).join('')}</table>`+
+ `<h3 class="h3">الفائزون في كل فئة</h3><table class="pt2"><tr><th>الفئة</th><th>المركز الأول</th><th>المركز الثاني</th><th>المركز الثالث</th></tr>${CAT_ORDER.map(c=>{const rk=rankCat(c);return `<tr><td><b>${esc(CATS[c].ar)}</b></td>${[0,1,2].map(i=>rk[i]?`<td class="nm">${esc(rk[i].s.n)}<br>${flag(rk[i].s.m)} <small>${aS(rk[i].a.total)}</small></td>`:'<td>—</td>').join('')}</tr>`}).join('')}</table>`+
+ `<h3 class="h3">لجنة التحكيم</h3><p class="tx">${JUDGES.map(j=>`${esc(j.ar)}${j.head?' (رئيس اللجنة)':''}`).join(' · ')} — طريقة الحساب: الحفظ ٨٠ درجة، التجويد ١٥ درجة، الأداء ٥ درجات؛ والنتيجة النهائية هي متوسط درجات المحكّمين الثلاثة.</p>`+pFoot();
+ const d=sett().d;
+ const js=JUDGES.map(j=>{const ms=STU.map(x=>({x,m:S.marks[mid(j.id,x.id)]})).filter(o=>o.m?.submitted);const sc=ms.map(o=>judgeScore(o.m,o.x.id));const c={r:0,f:0,l:0,t:0};sc.forEach(s=>s.rows.forEach(r=>{for(const k in c)c[k]+=r.c[k]}));const av=k=>sc.length?sc.reduce((a,b)=>a+b[k],0)/sc.length:0;return{j,n:sc.length,tot:av('total'),h:av('hifz'),tj:av('taj'),ad:av('ada'),c}});
+ const tc={r:0,f:0,l:0,t:0};js.forEach(o=>{for(const k in tc)tc[k]+=o.c[k]});const mx=Math.max(1,...Object.values(tc));
+ const spread=done.map(x=>{const v=subs(x.id).map(m=>judgeScore(m,x.id).total);return{x,s:v.length>1?Math.max(...v)-Math.min(...v):0}}).sort((a,b)=>b.s-a.s).slice(0,6);
+ const NM={r:'رجوع △',f:'فتح ○',l:'لحن جلي □',t:'تجويد ✕'};
+ let p4=pHead('تحليل التحكيم والأخطاء')+`<h3 class="h3">إحصاءات كل محكّم</h3><table class="pt2"><tr><th>المحكّم</th><th>أوراق معتمدة</th><th>متوسط الحفظ</th><th>متوسط التجويد</th><th>متوسط الأداء</th><th>متوسط المجموع</th><th>△</th><th>○</th><th>□</th><th>✕</th></tr>${js.map(o=>`<tr><td class="nm">${esc(o.j.ar)}</td><td>${aN(o.n)}</td><td>${aS(o.h)}</td><td>${aS(o.tj)}</td><td>${aS(o.ad)}</td><td><b>${aS(o.tot)}</b></td>${['r','f','l','t'].map(k=>`<td>${aN(o.c[k])}</td>`).join('')}</tr>`).join('')}</table>`+
+ `<h3 class="h3">مجموع الأخطاء حسب النوع (من أوراق المحكّمين جميعًا)</h3>${['r','f','l','t'].map(k=>`<div class="hb"><span>${NM[k]} <small>(−${aS(d[k])})</small></span><div><i class="k${k}" style="width:${tc[k]/mx*100}%"></i></div><b>${aN(tc[k])}</b></div>`).join('')}`+
+ `<h3 class="h3">أكبر فروق بين درجات المحكّمين</h3><table class="pt2"><tr><th>المتسابق</th><th>الفئة</th>${JUDGES.map(j=>`<th>${esc(j.ar)}</th>`).join('')}<th>الفرق</th></tr>${spread.map(o=>`<tr><td class="nm">${esc(o.x.n)}</td><td>${esc(CATS[o.x.c].ar)}</td>${JUDGES.map(j=>{const m=S.marks[mid(j.id,o.x.id)];return `<td>${m?.submitted?aS(judgeScore(m,o.x.id).total):'—'}</td>`}).join('')}<td><b>${aS(o.s)}</b></td></tr>`).join('')||'<tr><td colspan="6">لا توجد بيانات بعد</td></tr>'}</table>`+sigs()+pFoot();
+ return [page(p1),...resultsPages('النتائج التفصيلية لكل فئة'),page(p4)]}
+
+async function cardPage(sid){const u=STUM[sid],s=st(),qs=s?.q?.[sid]||[],a=avgOf(sid),rk=rankOf(sid);let P=[];try{P=await Promise.all(qs.map(q=>passage(q.k)))}catch(e){}
+ const sym={r:'△',f:'○',l:'□',t:'✕'};
+ let h=pHead('كشف درجات المتسابق')+`<div class="sb2"><div><span>الاسم</span><b>${esc(u.n)}</b></div><div><span>المركز</span><b>${esc(CENTERS[u.m].ar)}</b></div><div><span>الفئة</span><b>${esc(CATS[u.c].ar)}</b></div><div><span>المقرر</span><b>${esc(CATS[u.c].from.ar)}</b></div><div><span>ترتيب الاستدعاء</span><b>${s?.order?aN(s.order.indexOf(sid)+1):'—'}</b></div><div><span>المعدل النهائي</span><b class="big">${a?aS(a.total)+' / ١٠٠':'—'}</b></div><div><span>الرتبة في الفئة</span><b>${rk?ORD[rk.r-1]||aN(rk.r):'—'}${rk?` من ${aN(rk.n)}`:''}</b></div></div>`;
+ h+=`<h3 class="h3">الأسئلة</h3><table class="pt2"><tr><th>السؤال</th><th>موضع البدء</th><th>الآية</th></tr>${qs.map((q,i)=>`<tr><td>${aN(i+1)}</td><td class="nm">${esc(q.p)}</td><td>${esc(q.k)}</td></tr>`).join('')||'<tr><td colspan="3">لم تُطرح أسئلة بعد</td></tr>'}</table>`;
+ h+=`<h3 class="h3">درجات المحكّمين</h3><table class="pt2"><tr><th>المحكّم</th>${qs.map((q,i)=>`<th>س${aN(i+1)}<br><small>△ ○ □ ✕ / الدرجة</small></th>`).join('')}<th>الحفظ /٨٠</th><th>التجويد /١٥</th><th>الأداء /٥</th><th>المجموع</th></tr>${JUDGES.map(j=>{const m=S.marks[mid(j.id,sid)];if(!m?.submitted)return `<tr><td class="nm">${esc(j.ar)}</td><td colspan="${qs.length+4}">لم تُعتمد ورقته</td></tr>`;const sc=judgeScore(m,sid);
+  return `<tr><td class="nm">${esc(j.ar)}</td>${sc.rows.map(r=>`<td class="qc">△${aN(r.c.r)} ○${aN(r.c.f)} □${aN(r.c.l)} ✕${aN(r.c.t)}<br><b>${aS(r.sc)}</b><small>/${aS(sc.per)}</small></td>`).join('')}<td>${aS(sc.hifz)}</td><td>${aS(sc.taj)}</td><td>${aS(sc.ada)}</td><td><b>${aS(sc.total)}</b></td></tr>`}).join('')}${a?`<tr class="tp"><td><b>المعدل</b></td><td colspan="${qs.length}"></td><td>${aS(a.hifz)}</td><td>${aS(a.taj)}</td><td>${aS(a.ada)}</td><td><b>${aS(a.total)}</b></td></tr>`:''}</table>`;
+ h+=`<h3 class="h3">مواضع الأخطاء كما علّمها كل محكّم</h3><div class="mw">${JUDGES.map(j=>{const m=S.marks[mid(j.id,sid)];if(!m?.submitted)return '';
+  const qq=qs.map((q,i)=>{const w=m.q?.[i]||{},x=m.qx?.[i]||{};const items=Object.keys(w).map(Number).sort((a,b)=>a-b).map(k=>`<span>${[...w[k]].map(c=>sym[c]).join('')} ${esc(P[i]?.out?.[k]?.w||'')}</span>`);(m.gr?.[i]||[]).forEach(g=>items.push(`<span>${sym[g.k]} ${esc(g.i.map(k=>P[i]?.out?.[k]?.w||'').join(' '))} <small>(مجموعة كلمات)</small></span>`));for(const k of ['r','f','l','t'])if(x[k])items.push(`<span>${sym[k]} ×${aN(x[k])} <small>(بلا تحديد كلمة)</small></span>`);
+   return `<div><b>س${aN(i+1)}:</b> ${items.join(' ')||'لا أخطاء'}${m.qc?.[i]?` <small>— ${esc(m.qc[i])}</small>`:''}</div>`}).join('');
+  return `<div class="mj"><h5>${esc(j.ar)}</h5>${qq}${m.notes?`<div class="nt">ملاحظات: ${esc(m.notes)}</div>`:''}</div>`}).join('')}</div>`;
+ h+=`<p class="lg">△ رجوع · ○ فتح · □ لحن جلي · ✕ تجويد</p>`+sigs()+pFoot();return page(h)}
+
+function certPage(sid){const u=STUM[sid],a=avgOf(sid),rk=rankOf(sid),win=rk&&rk.r<=3;
+ const ttl=win?'شهادة تفوّق':'شهادة تقدير ومشاركة';
+ const why=win?`تقديرًا لتحقيق <b>المركز ${ORD[rk.r-1]}</b> في فئة <b>${esc(CATS[u.c].ar)}</b> بمعدل <b>${aS(a.total)}</b> من ١٠٠`:a?`تقديرًا للمشاركة المتميّزة في فئة <b>${esc(CATS[u.c].ar)}</b> وإتمام الاختبار بمعدل <b>${aS(a.total)}</b> من ١٠٠`:`تقديرًا للمشاركة في فئة <b>${esc(CATS[u.c].ar)}</b>`;
+ return page(`<div class="cert ${win?'gold':''}"><div class="ci">${SEAL}<div class="c1">مسابقة القرآن الكريم بين المراكز</div><div class="ct">${ttl}</div><div class="cx">تتشرّف لجنة تحكيم المسابقة بمنح هذه الشهادة إلى</div><div class="cn">${esc(u.n)}</div><div class="cx">من ${esc(CENTERS[u.m].ar)}</div><div class="cx">${why}</div><div class="ch">«خيرُكم مَن تعلَّم القرآنَ وعلَّمه»</div>${sigs()}<div class="cd">${esc(compDate())}</div></div></div>`,true)}
+
+let libP=null;
+function loadJS(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function libs(){return libP||(libP=(async()=>{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')})().catch(e=>{libP=null;throw e}))}
+let busy=false;
+function prog(x){const el=$('pdfMsg');if(el)el.textContent=x}
+async function makePDF(build,fn){if(busy)return;busy=true;
+ try{prog('جارٍ تجهيز الملف…');await libs();if(document.fonts)await document.fonts.ready;
+  const pages=await build();const N=pages.length,box=$('pdfbox');const{jsPDF}=window.jspdf;let pdf=null;
+  for(let i=0;i<N;i++){prog(`جارٍ إنشاء الصفحة ${aN(i+1)} من ${aN(N)}…`);const pg=pages[i];box.innerHTML=`<div class="pg ${pg.land?'land':''}" dir="rtl" lang="ar">${pg.html.replace('{{P}}',aN(i+1)).replace('{{N}}',aN(N))}</div>`;
+   await new Promise(r=>setTimeout(r,60));const c=await window.html2canvas(box.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
+   const o=pg.land?'l':'p';if(!pdf)pdf=new jsPDF({orientation:o,unit:'mm',format:'a4',compress:true});else pdf.addPage('a4',o);pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,pg.land?297:210,pg.land?210:297)}
+  box.innerHTML='';const blob=pdf.output('blob');
+  const u=URL.createObjectURL(blob),el=$('pdfMsg');if(el){el.innerHTML=`<a class="dlLink" href="${u}" download="${esc(fn)}">⤓ ${lang==='ar'?'تنزيل الملف':'Download'}: ${esc(fn)}</a>`}
+  try{const a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(_){}}
+ catch(e){prog(e?.code==='declined'?'أُلغي التنزيل':e?.code==='host_unavailable'?'هذا التطبيق لا يحفظ الملفات؛ افتح الصفحة في المتصفح.':'تعذّر إنشاء الملف. تحقّق من الاتصال وحاول مجددًا.');console.warn(e)}
+ finally{busy=false;$('pdfbox').innerHTML=''}}
+function doPDF(kind){const sel=$('pdfSel')?.value||'all',ids=sel==='all'?(st()?.order||STU.map(x=>x.id)):[sel],nm=sel==='all'?'':'-'+sel;
+ if(kind==='names')return makePDF(async()=>namesPages(),'Musabaqa-Contestants.pdf');
+ if(kind==='results')return makePDF(async()=>resultsPages(),'Musabaqa-Results.pdf');
+ if(kind==='general')return makePDF(async()=>generalPages(),'Musabaqa-General-Report.pdf');
+ if(kind==='card')return makePDF(async()=>{const o=[];for(const id of ids)o.push(await cardPage(id));return o},'Musabaqa-Report-Cards'+nm+'.pdf');
+ if(kind==='cert')return makePDF(async()=>ids.map(certPage),'Musabaqa-Certificates'+nm+'.pdf')}
+function renderReports(v){const s=st(),ids=s?.order||STU.map(x=>x.id);
+ const it=(k,ic,ti,d)=>`<div class="rp"><div class="ri">${ic}</div><div><h3>${ti}</h3><p>${d}</p></div><button class="pri" data-pdf="${k}">PDF ⤓</button></div>`;
+ v.innerHTML=demoBar()+`<div class="ban sm">${lang==='ar'?'التقارير والشهادات':'Reports & certificates'}</div>
+ <div class="card"><div class="rgrid">${it('names','☰','قائمة المتسابقين','الأسماء حسب الفئات مع اسم المركز وترتيب الاستدعاء.')}${it('results','★','النتائج والترتيب','ترتيب كل فئة مع درجات المحكّمين الثلاثة والمعدل.')}${it('general','▦','التقرير العام للمسابقة','ملخص المسابقة، مقارنة المراكز، الفائزون، تحليل التحكيم والأخطاء.')}</div></div>
+ <div class="card"><label class="row" style="margin-bottom:12px"><b>المتسابق:</b> <select id="pdfSel" style="min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:6px;background:var(--paper)"><option value="all">جميع المتسابقين (${aN(STU.length)})</option>${ids.map(id=>`<option value="${id}">${esc(STUM[id].n)} — ${esc(TX.ar.short[STUM[id].m])}</option>`).join('')}</select></label>
+ <div class="rgrid">${it('card','▤','كشف درجات المتسابق','صفحة لكل متسابق: الأسئلة، درجات كل محكّم وطريقة تعليمه للأخطاء، والمعدل والرتبة.')}${it('cert','✦','الشهادات','شهادة تفوّق للثلاثة الأوائل في كل فئة، وشهادة تقدير ومشاركة لبقية المتسابقين.')}</div></div>
+ <p id="pdfMsg" class="note" style="font-size:16px;font-weight:700;color:var(--cr)"></p>`}
+
+/* ---------- boot ---------- */
+const saved=lsGet('hk_me',null);if(saved)me=JUDGES.find(j=>j.id===saved)||null;
+renderChrome();if(me)renderMain();
+startStore();
+}
+</script>
+</body>
+</html>
