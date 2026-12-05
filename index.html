@@ -526,7 +526,10 @@ function startComp(mode,demo){const settings={...sett(),mode};let order;
  if(mode==='all')order=shuffle(STU.map(s=>s.id));else order=CAT_ORDER.flatMap(c=>shuffle(STU.filter(s=>s.c===c).map(s=>s.id)));
  const s={order,cur:0,phase:'live',q:{},settings,started:Date.now(),demo:!!demo,callId:Math.random().toString(36).slice(2)};s.q[order[0]]=genQs(order[0],s);saveState(s)}
 async function tryAdvance(sid,cid){if(db){try{const r=await db.doc('locks/'+(cid||sid)).acquire({holder:me.id+'-'+Math.random().toString(36).slice(2),ttlMs:20000});if(!r.acquired)return}catch(e){}}const s=st();if(s&&s.phase==='live'&&s.order[s.cur]===sid&&(s.callId||sid)===(cid||sid))callNext()}
-function callNext(){const s=JSON.parse(JSON.stringify(st()));const i=s.cur+1;if(i>=s.order.length){s.phase='done';s.cur=s.order.length-1}else{s.cur=i;s.q[s.order[i]]=genQs(s.order[i],s)}s.callId=Math.random().toString(36).slice(2);saveState(s)}
+function nextState(s){const i=s.cur+1;if(i>=s.order.length){s.phase='done';s.cur=s.order.length-1}else{s.cur=i;s.q=s.q||{};s.q[s.order[i]]=genQs(s.order[i],s)}s.callId=Math.random().toString(36).slice(2);return s}
+function callNext(){if(fsx&&db&&store==='shared'){const sid0=st()?.order?.[st().cur];const r=fsx.doc('comp/state');
+  fsx.runTransaction(async tx=>{const x=await tx.get(r);if(!x.exists)return;const s=JSON.parse(JSON.stringify(x.data()));if(s.phase!=='live'||s.order[s.cur]!==sid0)return;tx.set(r,JSON.parse(JSON.stringify(nextState(s))))}).catch(e=>console.warn('advance',e));return}
+ const s=JSON.parse(JSON.stringify(st()));const i=s.cur+1;if(i>=s.order.length){s.phase='done';s.cur=s.order.length-1}else{s.cur=i;s.q[s.order[i]]=genQs(s.order[i],s)}s.callId=Math.random().toString(36).slice(2);saveState(s)}
 
 /* ---------- Mushaf text (quran-json, Tanzil Uthmani) ---------- */
 const SUR={};const loadSurah=n=>SUR[n]||(SUR[n]=import(`https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/chapters/${n}.json/+esm`).then(m=>m.default).catch(e=>{delete SUR[n];throw e}));
@@ -603,7 +606,7 @@ function _renderStage(v){const s=st();
  if(!loaded){stageKey='';v.innerHTML=`<div class="card">${esc(ta('conn'))}</div>`;return}
  if(!s||!s.order||s.phase!=='live'){stageKey='';v.innerHTML=demoBar()+dashHTML(s);return}
  const sid=s.order[s.cur],u=STUM[sid],qs=s.q[sid]||[],m=myMark(sid);if(qTab>=qs.length)qTab=0;
- const key=[sid,lang,qTab,m.submitted,store,m.off?.[qTab]||0].join('|');
+ const key=[sid,lang,qTab,m.submitted,store,m.off?.[qTab]||0,qs.map(q=>q.k).join(','),s.callId||''].join('|');
  if(key===stageKey){updSide(sid);return}stageKey=key;multi=null;$('mbar')?.classList.add('hide');
  const nx=s.order[s.cur+1],dis=m.submitted?'disabled':'',N=n=>true?arN(n):n,q=qs[qTab];
  const row=(k,d,c)=>`<div class="mrow"><span class="sy" style="color:${c}">${SYM[k]}</span><div><div class="nm">${ta(k)}</div><div class="ds">−${numA(sett().d[k])} ${true?'لكل خطأ':'each'} · ${k==='t'?ta('taj'):ta('hifz')}</div></div><div class="stp"><button data-adj="${k}-" ${dis} aria-label="−">−</button><b id="cn_${k}">0</b><button data-adj="${k}+" ${dis} aria-label="+">+</button></div></div>`;
