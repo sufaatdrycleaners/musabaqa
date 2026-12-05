@@ -259,6 +259,9 @@ body:not(.in) .top{display:none}
 .mbar .r{border-color:#2f4fb0;color:#2f4fb0}.mbar .f{border-color:#7b3fa8;color:#7b3fa8}.mbar .l{border-color:#c0262d;color:#c0262d}.mbar .t{border-color:#16805a;color:#16805a}
 .mbar button:disabled{opacity:.4}
 .pop .gin{font-size:14px;background:var(--soft);border-radius:10px;padding:6px 8px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pop .gin span{font-weight:700;border-radius:12px;padding:0 8px;color:#fff}.pop .gin button{min-height:36px;font-size:14px;padding:2px 10px}
+.subBar{position:sticky;bottom:0;z-index:15;margin:16px -4px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#fffdf8;border:1.5px solid #c9a24f;border-radius:18px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -18px #0005}
+.subBar .sbInfo{display:grid}.subBar .sbInfo b{font-size:18px}.subBar .sbInfo small{color:var(--mute);font-size:14px}
+.subBar .sbGo{min-height:56px;font-size:20px;padding:8px 28px;border-radius:14px}
 .mus .stop{display:inline-block;font:700 13px/1.7 Amiri,Tajawal,serif;background:var(--cr);color:#fff;border-radius:14px;padding:0 10px;margin:0 6px;vertical-align:middle}
 .loading{font-family:Tajawal;color:var(--mute);font-size:16px}
 .side .card{margin:0 0 14px}
@@ -550,7 +553,12 @@ function afterData(){renderSync();if(me){renderSide();renderWel()}
   const cid=s.callId||sid;if(me&&subs(sid).length===JUDGES.length&&advancing!==cid){advancing=cid;countdown(sid,cid)}}else lastCur=s?.order?.[s?.cur]??null;
  if(me)renderMain()}
 function showCall(sid){const u=STUM[sid];$('call').innerHTML=`<div class="in"><div class="k">${esc(t('nowCalling'))}</div><div class="n">${esc(u.n)}</div><div class="m">${esc(L(CENTERS[u.m]))} · ${esc(L(CATS[u.c]))}</div></div>`;$('call').classList.remove('hide');qTab=0;setTimeout(()=>$('call').classList.add('hide'),2600)}
-function countdown(sid,cid){let n=3;const tick=()=>{const s=st();if(!s||s.order[s.cur]!==sid||s.phase!=='live'){return}const el=$('cd');if(el)el.textContent=`${t('calling')} ${lang==='ar'?arN(n):n}…`;if(n--<=0){tryAdvance(sid,cid);return}setTimeout(tick,1000)};tick()}
+function renderSubBar(sid,m,sc){const el=$('subBar');if(!el)return;const done=JUDGES.map(j=>!!S.marks[mid(j.id,sid)]?.submitted),all=done.every(Boolean),wait=JUDGES.filter((j,i)=>!done[i]);
+ const chips=JUDGES.map((j,i)=>`<span class="${done[i]?'ok':''}">${done[i]?'✓':'…'} ${esc(j.ar.replace(/^(الدكتور المقرئ|الأستاذ) /,''))}</span>`).join('');
+ el.innerHTML=!m.submitted?`<div class="sbInfo"><b>مجموع درجتك: ${numA(sc.total)} / ١٠٠</b><small>بعد إنهاء التحكيم راجع الورقة ثم أرسلها</small></div><div class="jst">${chips}</div><button class="pri sbGo" id="subBtn2">✓ إرسال ورقة التحكيم</button>`
+  :all?`<div class="sbInfo"><b>✓ اكتمل التحكيم من المحكّمين الثلاثة</b><small id="cd2">يُستدعى المتسابق التالي تلقائيًا…</small></div><div class="jst">${chips}</div>${me?.head||true?'<button id="nextBtn2">استدعاء التالي الآن</button>':''}`
+  :`<div class="sbInfo"><b>✓ تم إرسال ورقتك (${numA(sc.total)} / ١٠٠)</b><small>بانتظار: ${esc(wait.map(j=>j.ar).join('، '))} — ثم يُستدعى المتسابق التالي تلقائيًا</small></div><div class="jst">${chips}</div><button id="editBtn2">تعديل الدرجة</button>`}
+function countdown(sid,cid){let n=3;const tick=()=>{const s=st();if(!s||s.order[s.cur]!==sid||s.phase!=='live'){return}const el=$('cd');if(el)el.textContent=`${t('calling')} ${lang==='ar'?arN(n):n}…`;const e2=$('cd2');if(e2)e2.textContent=`يُستدعى المتسابق التالي تلقائيًا خلال ${arN(Math.max(n,0))} ثوانٍ…`;if(n--<=0){tryAdvance(sid,cid);return}setTimeout(tick,1000)};tick()}
 
 function renderMain(){const v=$('appV');delete v.dataset.sheet;v.dir='';if(view!=='audit')delete v.dataset.aud;if(view==='stage')return renderStage(v);stageKey='';if(view==='order')return renderOrder(v);if(view==='roster')return renderRoster(v);if(view==='audit')return renderAudit(v);if(view==='dash')return renderDash(v);if(view==='reports')return renderReports(v);if(view==='results')return renderResults(v);if(view==='settings')return renderSettings(v)}
 
@@ -610,7 +618,7 @@ function _renderStage(v){const s=st();
   <div class="card"><h3>${true?'الأداء (للاختبار كله)':'Performance (whole test)'}</h3><label>${ta('ada')} /${N(5)}<input type="number" step="0.5" min="0" max="5" id="adaIn" value="${esc(m.ada??5)}" ${dis}></label><label>${ta('notes')}<textarea id="notesIn" rows="2" ${dis}>${esc(m.notes||'')}</textarea></label></div>
   <div class="card"><h3>${true?'تعليق على هذا السؤال':'Comment on this question'}</h3><textarea id="qcIn" rows="2" placeholder="${true?'لا يوجد تعليق':'No comment'}" ${dis}>${esc(m.qc?.[qTab]||'')}</textarea></div>
   <div class="card"><h3>${ta('waitJ')}</h3><div class="jst" id="jst"></div><p id="cd" style="font-weight:800;color:var(--cr);margin-bottom:0"></p></div>
- </aside></div>`;
+ </aside></div><div class="subBar" id="subBar" dir="rtl"></div>`;
  updSide(sid);drawMushaf(sid)}
 
 async function drawMushaf(sid){const s=st(),q=s.q[sid]?.[qTab],el=$('mus');if(!q||!el)return;const myKey=stageKey;
@@ -627,7 +635,7 @@ async function drawMushaf(sid){const s=st(),q=s.q[sid]?.[qTab],el=$('mus');if(!q
 const SYM={r:'△',f:'○',l:'□',t:'✕'};
 function markAttr(v){if(!v)return '';return ` data-m="${esc(v)}" data-b="${esc([...v].map(c=>SYM[c]).join(''))}" title="${esc([...v].map(c=>t(c)).join('، '))}"`}
 
-function updSide(sid){const m=myMark(sid),sc=judgeScore(m,sid),N=n=>numA(n);if(!$('cn_r'))return;const c=sc.rows[qTab]?.c||{r:0,f:0,l:0,t:0};
+function updSide(sid){const m=myMark(sid),sc=judgeScore(m,sid),N=n=>numA(n);if(!$('cn_r'))return;renderSubBar(sid,m,sc);const c=sc.rows[qTab]?.c||{r:0,f:0,l:0,t:0};
  for(const k of ['r','f','l','t'])$('cn_'+k).textContent=N(c[k]);
  sc.rows.forEach((r,i)=>{const b=$('bd'+i);if(!b)return;const n=r.c.r+r.c.f+r.c.l+r.c.t;b.textContent=N(n);b.classList.toggle('hide',!n)});
  $('sH').innerHTML=`${N(sc.hifz)}<small>/${N(80)}</small>`;$('sT').innerHTML=`${N(sc.taj)}<small>/${N(15)}</small>`;$('sA').innerHTML=`${N(sc.ada)}<small>/${N(5)}</small>`;
@@ -674,9 +682,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-i]'
  if(b.id==='retestYes'){$('dlg').classList.add('hide');callNow(b.dataset.s,true);return}
  if(b.id==='nextBtn'){advancing=st().order[st().cur];callNext();return}
  if(b.id==='retryM'){const s=st();drawMushaf(s.order[s.cur]);return}
- if(b.id==='subBtn'){openReview();return}
+ if(b.id==='subBtn'||b.id==='subBtn2'){openReview();return}
+ if(b.id==='nextBtn2'){advancing=st().order[st().cur];callNext();return}
  if(b.id==='cfmSub'){$('dlg').classList.add('hide')}
- if(b.id==='cfmSub'||b.id==='editBtn'){const sid=st().order[st().cur],m={...myMark(sid)};readInputs(m);m.submitted=b.id==='cfmSub';if(m.submitted)showThanks(sid);m.t=Date.now();saveMark(m,true);stageKey='';renderMain();return}
+ if(b.id==='cfmSub'||b.id==='editBtn'||b.id==='editBtn2'){const sid=st().order[st().cur],m={...myMark(sid)};readInputs(m);m.submitted=b.id==='cfmSub';if(m.submitted)showThanks(sid);m.t=Date.now();saveMark(m,true);stageKey='';renderMain();return}
  if(b.id==='copyBtn'){navigator.clipboard?.writeText(reportText()).then(()=>{$('copyMsg').textContent=t('copied')},()=>{});return}
  if(b.id==='saveSet'){const s=st()?JSON.parse(JSON.stringify(st())):{};const se=sett();['r','f','l','t'].forEach(k=>se.d[k]=Math.max(0,+$('d_'+k).value||0));CAT_ORDER.forEach(c=>se.lines[c]=Math.max(3,+$('l_'+c).value||7));s.settings=se;saveState(s);$('setMsg').textContent=t('saved');return}
  if(b.id==='resetBtn'){$('dlg').innerHTML=`<div><p>${esc(t('resetQ'))}</p><div class="row"><button class="pri" id="rsYes">${t('yes')}</button><button id="rsNo">${t('no')}</button></div></div>`;$('dlg').classList.remove('hide');return}
