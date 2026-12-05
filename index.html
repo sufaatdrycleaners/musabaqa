@@ -344,7 +344,8 @@ th{background:var(--soft);font-weight:800}
 .pg .tx{font-size:14px;margin:4px 0}
 .pg .hb{display:grid;grid-template-columns:140px 1fr 50px;gap:10px;align-items:center;margin:5px 0}.pg .hb div{height:16px;background:#f1ead4;border-radius:5px;overflow:hidden}.pg .hb i{display:block;height:100%;margin-inline-start:0}
 .pg .kr{background:#2f4fb0}.pg .kf{background:#7b3fa8}.pg .kl{background:#c0262d}.pg .kt{background:#16805a}
-.pg .sg{display:flex;justify-content:space-around;margin-top:22px;text-align:center}.pg .sg div{display:flex;flex-direction:column;min-width:180px}.pg .sg .sl{border-bottom:1.5px dotted #6b6478;height:30px;margin-bottom:4px}.pg .sg span{font-size:12px;color:#6b6478}
+.pg .sg{display:flex;justify-content:space-around;margin-top:34px;text-align:center}.pg .sg div{display:flex;flex-direction:column;min-width:180px}.pg .sg .sl{border-bottom:1.5px dotted #6b6478;height:30px;margin-bottom:4px;position:relative}.pg.tight td,.pg.tight th{padding-top:1px!important;padding-bottom:1px!important;line-height:1.35!important}.pg.tight .sg{margin-top:28px}
+.pg .sgi2{position:absolute;left:0;right:0;bottom:-4px;margin:0 auto;height:46px;width:auto;max-width:170px;object-fit:contain}.pg .sg span{font-size:12px;color:#6b6478}
 .pg .sb2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}.pg .sb2 div{border:1px solid #e3d8b6;border-radius:10px;padding:5px 8px;background:#faf6ea}.pg .sb2 span{display:block;font-size:11px;color:#6b6478}.pg .sb2 .big{color:#b3263a;font-size:20px}
 .pg .mw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pg td.qc{white-space:nowrap;font-size:13px}.pg .card1 .sg{margin-top:12px}.pg .mj{border:1px solid #e3d8b6;border-radius:10px;padding:5px 10px}.pg .mj h5{margin:0;color:#b3263a;font-size:15px}.pg .mj div{font-size:13px}.pg .mj span{display:inline-block;background:#faf6ea;border-radius:6px;padding:0 5px;margin:1px 2px}.pg .nt{color:#1f3a5f}
 .pg .lg{text-align:center;font-size:12px;color:#6b6478;margin:6px 0 0}
@@ -819,7 +820,7 @@ function rankOf(sid){const c=STUM[sid].c,rk=rankCat(c);const i=rk.findIndex(x=>x
 const pHead=(title,sub)=>`<div class="ph">${SEAL}<div><div class="pt">مسابقة القرآن الكريم بين المراكز</div><div class="ps">مركز ذا النورين لتحفيظ القرآن الكريم · مركز نور الأمة لتحفيظ القرآن الكريم</div></div></div><div class="pb">${title}</div>${sub?`<div class="pd">${sub}</div>`:''}`;
 const pFoot=()=>`<div class="pf"><span>حَكَم — نظام تحكيم المسابقات القرآنية</span><span>${esc(compDate())}</span><span>صفحة {{P}} من {{N}}</span></div>`;
 const page=(inner,land)=>({html:inner,land});
-const sigs=()=>`<div class="sg">${JUDGES.map(j=>`<div><div class="sl"></div><b>${esc(j.ar)}</b><span>${j.head?'رئيس لجنة التحكيم':'عضو لجنة التحكيم'}</span></div>`).join('')}</div>`;
+const sigs=()=>`<div class="sg">${JUDGES.map(j=>`<div><div class="sl">${SIG[j.id]?`<img class="sgi2" src="${SIG[j.id]}" alt="">`:''}</div><b>${esc(j.ar)}</b><span>${j.head?'رئيس لجنة التحكيم':'عضو لجنة التحكيم'}</span></div>`).join('')}</div>`;
 const flag=m=>`<span class="pfl ${m==='N'?'pN':'pU'}">${esc(TX.ar.short[m])}</span>`;
 
 function namesPages(){const s=st();let h=pHead('قائمة المتسابقين',`إجمالي المتسابقين: ${aN(STU.length)} · ${esc(TX.ar.short.N)}: ${aN(STU.filter(x=>x.m==='N').length)} · ${esc(TX.ar.short.U)}: ${aN(STU.filter(x=>x.m==='U').length)}`)+'<div class="g2">';
@@ -892,10 +893,15 @@ function loadJS(u){return new Promise((res,rej)=>{const s=document.createElement
 function libs(){return libP||(libP=(async()=>{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')})().catch(e=>{libP=null;throw e}))}
 let busy=false;
 function prog(x){const el=$('pdfMsg');if(el)el.textContent=x}
+function fitSig(pg){const sg=[...pg.children].find(x=>x.classList.contains('sg'));if(!sg)return '';const lim=()=>{const f=pg.querySelector('.pf');return (f?f.getBoundingClientRect().top:pg.getBoundingClientRect().bottom)-6};
+ if(sg.getBoundingClientRect().bottom<=lim())return '';pg.classList.add('tight');const ok=sg.getBoundingClientRect().bottom<=lim();pg.classList.remove('tight');return ok?'tight':'move'}
 async function makePDF(build,fn){if(busy)return;busy=true;
  try{prog('جارٍ تجهيز الملف…');await libs();if(document.fonts)await document.fonts.ready;
-  const pages=await build();const N=pages.length,box=$('pdfbox');const{jsPDF}=window.jspdf;let pdf=null;
-  for(let i=0;i<N;i++){prog(`جارٍ إنشاء الصفحة ${aN(i+1)} من ${aN(N)}…`);const pg=pages[i];const pEN=lang==='en'&&!/cert2/.test(pg.html);box.innerHTML=`<div class="pg ${pg.land?'land':''}" dir="${pEN?'ltr':'rtl'}" lang="${pEN?'en':'ar'}">${pg.html.replace('{{P}}',aN(i+1)).replace('{{N}}',aN(N))}</div>`;
+  const pages0=await build(),box=$('pdfbox'),pages=[];
+  for(const pg of pages0){pages.push(pg);if(!pg.html.includes('<div class="sg">'))continue;box.innerHTML=`<div class="pg ${pg.land?'land':''}" dir="rtl">${pg.html}</div>`;await new Promise(r=>setTimeout(r,30));
+   const r=fitSig(box.firstElementChild);if(r==='tight')pg.tight=true;else if(r==='move'){pg.html=pg.html.replace(sigs(),'');pages.push(page(pHead('توقيعات لجنة التحكيم','')+sigs()+pFoot(),pg.land))}}
+  const N=pages.length;const{jsPDF}=window.jspdf;let pdf=null;
+  for(let i=0;i<N;i++){prog(`جارٍ إنشاء الصفحة ${aN(i+1)} من ${aN(N)}…`);const pg=pages[i];const pEN=lang==='en'&&!/cert2/.test(pg.html);box.innerHTML=`<div class="pg ${pg.land?'land':''}${pg.tight?' tight':''}" dir="${pEN?'ltr':'rtl'}" lang="${pEN?'en':'ar'}">${pg.html.replace('{{P}}',aN(i+1)).replace('{{N}}',aN(N))}</div>`;
    await new Promise(r=>setTimeout(r,60));const c=await window.html2canvas(box.firstElementChild,{scale:2,backgroundColor:'#ffffff',logging:false});
    const o=pg.land?'l':'p';if(!pdf)pdf=new jsPDF({orientation:o,unit:'mm',format:'a4',compress:true});else pdf.addPage('a4',o);pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,pg.land?297:210,pg.land?210:297)}
   box.innerHTML='';const blob=pdf.output('blob');
@@ -1023,14 +1029,14 @@ async function auditPages(){const s=st(),ids=(s?.order||[]).filter(id=>JUDGES.fi
  const avg=all.length?all.reduce((x,y)=>x+y.a.pct,0)/all.length:100;
  let p1=pHead('تقرير تدقيق التحكيم','مقارنة مواضع أخطاء الحفظ بين المحكّمين')+`<div class="kp"><div><b>${aS(avg)}٪</b><span>متوسط الاتفاق</span></div><div><b>${aN(all.length)}</b><span>متسابقًا مدقّقًا</span></div><div><b>${aN(all.reduce((x,y)=>x+y.a.dis,0))}</b><span>موضع اختلاف</span></div></div>
  <p class="tx">يُدقَّق الحفظ فقط (رجوع، فتح، لحن جلي) كلمةً كلمة؛ أما التجويد والأداء فالاختلاف فيهما مقبول.</p>
- <table class="pt2"><tr><th>المتسابق</th><th>الفئة</th><th>المركز</th><th>نسبة الاتفاق</th><th>مواضع الاختلاف</th></tr>${all.map(x=>`<tr><td class="nm">${esc(STUM[x.id].n)}</td><td>${esc(CATS[STUM[x.id].c].ar)}</td><td>${flag(STUM[x.id].m)}</td><td>${aS(x.a.pct)}٪</td><td>${aN(x.a.dis)}</td></tr>`).join('')}</table>`+pFoot();
+ <table class="pt2"><tr><th>المتسابق</th><th>الفئة</th><th>المركز</th><th>نسبة الاتفاق</th><th>مواضع الاختلاف</th></tr>${all.map(x=>`<tr><td class="nm">${esc(STUM[x.id].n)}</td><td>${esc(CATS[STUM[x.id].c].ar)}</td><td>${flag(STUM[x.id].m)}</td><td>${aS(x.a.pct)}٪</td><td>${aN(x.a.dis)}</td></tr>`).join('')}</table>`+sigs()+pFoot();
  pages.push(page(p1));
  for(const {id,a} of all){const u=STUM[id];let h=pHead('تدقيق أوراق المتسابق',`${esc(u.n)} · ${esc(CATS[u.c].ar)} · ${esc(CENTERS[u.m].ar)} · اتفاق ${aS(a.pct)}٪`);
   a.q.forEach((q,qi)=>{const out=P[q.k]?.out||[];const bad=q.rows.filter(r=>!r.agree);
    h+=`<h3 class="h3">س${aN(qi+1)}: ${esc(q.p)} (${esc(q.k)})</h3>`;
    h+=`<table class="pt2"><tr><th>الكلمة</th>${a.js.map(j=>`<th>${esc(j.ar)}</th>`).join('')}<th>الحالة</th></tr>`+(q.rows.length?q.rows.map(r=>`<tr class="${r.agree?'':'tp'}"><td class="nm">${esc(out[r.i]?.w||'')}</td>${r.v.map(x=>`<td>${audCell(x)}</td>`).join('')}<td>${r.agree?'متفق':'مختلف'}</td></tr>`).join(''):`<tr><td colspan="${a.js.length+2}">لا أخطاء حفظ معلّمة</td></tr>`)+
    `<tr><td>المجموع</td>${a.js.map(j=>{const c=q.cnt[j.id];return `<td>△${aN(c.r||0)} ○${aN(c.f||0)} □${aN(c.l||0)}</td>`}).join('')}<td>${q.cDiff?'مختلف':'متساوٍ'}</td></tr></table>`});
-  h+=`<p class="tx">للعلم (الاختلاف مقبول): ${a.js.map(j=>`${esc(j.ar)} — التجويد ${aS(a.sc[j.id].taj)}، الأداء ${aS(a.sc[j.id].ada)}`).join(' · ')}</p>`+pFoot();pages.push(page(h))}
+  h+=`<p class="tx">للعلم (الاختلاف مقبول): ${a.js.map(j=>`${esc(j.ar)} — التجويد ${aS(a.sc[j.id].taj)}، الأداء ${aS(a.sc[j.id].ada)}`).join(' · ')}</p>`+sigs()+pFoot();pages.push(page(h))}
  return pages}
 function renderReports(v){const s=st(),ids=s?.order||STU.map(x=>x.id);
  const it=(k,ic,ti,d)=>`<div class="rp"><div class="ri">${ic}</div><div><h3>${ti}</h3><p>${d}</p></div><button class="pri" data-pdf="${k}">PDF ⤓</button></div>`;
